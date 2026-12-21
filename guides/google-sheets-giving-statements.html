@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Giving Statements from a Google Sheets Donation Log (Step by Step) · Thankyear</title>
+  <meta name="description" content="Track gifts in Google Sheets? How to set up the sheet, check each donor&#x27;s total, and turn it into year-end giving statements with the IRS wording.">
+  <link rel="canonical" href="https://redflash77.github.io/thankyear/guides/google-sheets-giving-statements.html">
+<meta property="og:type" content="article">
+  <meta property="og:title" content="How to make giving statements from a Google Sheets donation log">
+  <meta property="og:description" content="Track gifts in Google Sheets? How to set up the sheet, check each donor&#x27;s total, and turn it into year-end giving statements with the IRS wording.">
+  <meta property="og:url" content="https://redflash77.github.io/thankyear/guides/google-sheets-giving-statements.html">
+  <meta property="og:image" content="https://redflash77.github.io/thankyear/og-image.png">
+  <meta name="theme-color" content="#7a1f3d">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/guides.css">
+  <link rel="stylesheet" href="../css/guides.css">
+  <script type="module" src="../js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../"><img src="../img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="../#pricing">Pricing</a>
+        <a class="btn btn-primary btn-sm" href="../app.html">Open the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container prose guide-article">
+      <p class="guide-back"><a href="./">All guides</a></p>
+      <h1>How to make giving statements from a Google Sheets donation log</h1>
+      <p class="guide-meta">Last reviewed 2026-12-21.</p>
+<p>Plenty of small churches and nonprofits track gifts in a shared Google Sheet. It's free, more than one person can enter gifts, and nobody has to learn new software. The hard part comes in January, when every donor needs a statement listing their gifts for the year. This guide covers how to set up the sheet so that step is quick, how to check the totals, and how to turn the sheet into statements.</p>
+<h2>Set up the sheet: one row per gift</h2>
+<p>The layout that works best is one row for every gift, with the same columns all year:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Donor name</th>
+<th>Gift date</th>
+<th>Amount</th>
+<th>Fund</th>
+<th>Check #</th>
+<th>Street address</th>
+<th>City</th>
+<th>State</th>
+<th>ZIP</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>John &amp; Mary Whitaker</td>
+<td>1/4/2026</td>
+<td>100.00</td>
+<td>General</td>
+<td>1043</td>
+<td>4 Birch Ct</td>
+<td>Dayton</td>
+<td>OH</td>
+<td>45402</td>
+<td></td>
+</tr>
+<tr>
+<td>Esther Nakamura</td>
+<td>2/14/2026</td>
+<td>300.00</td>
+<td>Missions</td>
+<td></td>
+<td>77 Lake Dr</td>
+<td>Dayton</td>
+<td>OH</td>
+<td>45403</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Only three columns are required: the donor's name, the gift date and the amount. Separate "First name" and "Last name" columns are fine too. Address and email are needed only if you plan to mail or email the statements.</p>
+<p>A few habits save a lot of cleanup later:</p>
+<ul>
+<li><strong>Put each gift on its own row.</strong> Don't merge cells or put two gifts in one cell.</li>
+<li><strong>Keep the amount column to numbers.</strong> Write 100.00, not "100 (check)". Put notes in a separate column.</li>
+<li><strong>Make dates real dates.</strong> If a date is left-aligned in the cell, Sheets may be treating it as text. Format &gt; Number &gt; Date fixes most of them.</li>
+<li><strong>Spell each donor the same way every time.</strong> "John &amp; Mary Whitaker" in March and "Mary Whitaker" in June will look like two different donors on paper.</li>
+<li><strong>Keep one tab per year.</strong> It makes the January export simpler.</li>
+</ul>
+<h2>Check each donor's total with a pivot table</h2>
+<p>Before you make any statements, check the totals against your deposit records. In Google Sheets:</p>
+<ol>
+<li>Click any cell in your data, then choose <strong>Insert &gt; Pivot table</strong> and create it on a new sheet.</li>
+<li>Under <strong>Rows</strong>, add the donor name column.</li>
+<li>Under <strong>Values</strong>, add the amount column, summarized by SUM.</li>
+</ol>
+<p>You now have one line per donor with their total for the year. Compare the grand total to what was deposited. If a donor shows up twice under slightly different names, fix the spelling in the original rows.</p>
+<h2>What each statement needs to say</h2>
+<p>For any single gift of $250 or more, the IRS says the donor needs a written acknowledgment from your organization that includes:</p>
+<ul>
+<li>your organization's name,</li>
+<li>the amount of any cash gift (checks and electronic gifts count as cash),</li>
+<li>a description, but not a value, of any non-cash gift, and</li>
+<li>whether you gave the donor any goods or services in return, with a description and a good-faith estimate of their value if you did.</li>
+</ul>
+<p>Churches can instead say the donor received only "intangible religious benefits," without describing or valuing them (IRS Publication 1828, <a href="https://www.irs.gov/pub/irs-pdf/p1828.pdf" rel="noopener" target="_blank">https://www.irs.gov/pub/irs-pdf/p1828.pdf</a>). The full rules are in IRS Publication 1771 (<a href="https://www.irs.gov/pub/irs-pdf/p1771.pdf" rel="noopener" target="_blank">https://www.irs.gov/pub/irs-pdf/p1771.pdf</a>).</p>
+<p>Gifts under $250 are counted one at a time, so a donor who gives $25 every week doesn't hit the $250 rule (IRS Publication 526, <a href="https://www.irs.gov/publications/p526" rel="noopener" target="_blank">https://www.irs.gov/publications/p526</a>). Most churches still send every donor a full-year statement, since donors find one letter with every gift listed much easier to keep.</p>
+<p>The donor needs the acknowledgment by the time they file their tax return, and many organizations send them by January 31.</p>
+<h2>Turn the sheet into statements</h2>
+<h3>Option 1: Thankyear</h3>
+<p>Thankyear is a small tool we built for exactly this. It reads the spreadsheet in your browser and makes one statement letter for every donor.</p>
+<ol>
+<li>In Google Sheets, open the tab with the year's gifts.</li>
+<li>Choose <strong>File &gt; Download &gt; Comma-separated values (.csv)</strong>. This downloads only the tab you're on.</li>
+<li>Open <a href="https://redflash77.github.io/thankyear/app.html" rel="noopener" target="_blank">https://redflash77.github.io/thankyear/app.html</a> and choose the downloaded file.</li>
+<li>Check that each column was matched correctly (name, date, amount and so on), and fix any that weren't.</li>
+<li>Choose your statement wording, add your organization's name, address and signer, and review the letters.</li>
+<li>Print them, or choose <strong>Save as PDF</strong> in the print dialog to email them.</li>
+</ol>
+<p>A few things it handles for you: it groups each donor's gifts and totals them, combines the same name typed with different capitals or spacing ("JOHN SMITH" and "John  Smith"), flags names that may be the same person (like "Smith, John" and "John Smith") so you can decide, skips "Total" rows, and leaves out rows marked as refunded or failed. The file is read on your computer and isn't uploaded to a server.</p>
+<p>It's free for up to 10 donors, so you can try it with your real sheet first. Unlimited donors cost $29, paid once.</p>
+<h3>Option 2: Do it by hand</h3>
+<p>For a handful of donors, you can write each letter yourself:</p>
+<ol>
+<li>Make a copy of your sheet and filter it to one donor (<strong>Data &gt; Create a filter</strong>).</li>
+<li>Copy that donor's gifts into a letter template in Google Docs.</li>
+<li>Add the total from your pivot table and the IRS wording above.</li>
+<li>Repeat for each donor.</li>
+</ol>
+<p>This works for 5 or 10 donors. Past that, it takes hours and it's easy to paste the wrong donor's gifts into a letter.</p>
+<h2>Before you send</h2>
+<ul>
+<li>Read a few letters against the sheet and check the totals.</li>
+<li>Make sure each letter has the right name and address. With window envelopes, test one printed page first.</li>
+<li>Keep a copy of every statement you send, in case a donor asks for another one later.</li>
+<li>Donor giving is private. If you email statements, send each one to that donor only, never as a group email.</li>
+</ul>
+      <aside class="guide-cta"><h2>Make your statements in one sitting</h2><p>Thankyear turns your giving spreadsheet into a statement letter for every donor, in your browser. Free for up to 10 donors.</p><p><a class="btn btn-primary" href="../app.html">Open the app</a></p></aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../"><img src="../img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+          <p>Year-end giving statements for churches and nonprofits.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="../app.html">Open the app</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-support-email>Contact and support: <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a></p>
+      <p class="footer-note">&copy; <span data-year>2026</span> Thankyear. Not tax or legal advice.</p>
+    </div>
+  </footer>
+</body>
+</html>
