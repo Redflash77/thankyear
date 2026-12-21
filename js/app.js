@@ -5,6 +5,7 @@
 
 import { config } from './config.js';
 import { parseCSV } from './csv.js';
+import { readXlsx, isZip } from './xlsx.js';
 import { FIELDS, autoDetect, detectHeaderRow, mappingProblems, findGroupedNameColumn } from './mapping.js';
 import { processRows } from './donors.js';
 import { parseAmount, parseDate, normalizeEIN } from './parse.js';
@@ -234,9 +235,9 @@ function showImportError(message) {
 
 function decodeFileBytes(buffer) {
   const bytes = new Uint8Array(buffer);
-  // ZIP signature: .xlsx / .ods / .numbers are zip files, not text.
-  if (bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) return { excel: true };
-  // Old .xls (OLE2 compound file).
+  // ZIP signature: .xlsx (read below) or .ods / .numbers (not supported), not text.
+  if (isZip(bytes)) return { zip: true };
+  // Old .xls, or a password-protected workbook (OLE2 compound file).
   if (bytes.length >= 8 && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0) return { excel: true };
   if (bytes.length >= 2 && ((bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff))) {
     return { text: new TextDecoder(bytes[0] === 0xff ? 'utf-16le' : 'utf-16be').decode(bytes) };
@@ -253,12 +254,19 @@ function decodeFileBytes(buffer) {
   return { text };
 }
 
-const EXCEL_MESSAGE = 'This looks like an Excel workbook, which Thankyear cannot read directly. In Excel choose File \u203a Save As (or Save a Copy) \u203a "CSV UTF-8 (Comma delimited)", then upload the CSV file. In Google Sheets choose File \u203a Download \u203a Comma-separated values.';
+const EXCEL_MESSAGE = 'Thankyear reads .xlsx workbooks and CSV files, but not this kind of file (an older .xls, a password-protected workbook, or a Numbers or OpenDocument file). In Excel choose File \u203a Save As (or Save a Copy) \u203a "Excel Workbook (.xlsx)" or "CSV UTF-8 (Comma delimited)", then upload that file. In Google Sheets choose File \u203a Download \u203a Microsoft Excel (.xlsx).';
+
+const XLSX_ERRORS = {
+  corrupt: () => 'That workbook could not be opened. It may be damaged, or still open and locked in Excel. Save it again as .xlsx (or as CSV UTF-8) and try once more.',
+  unsupported: () => 'This browser cannot open Excel workbooks directly. Please update your browser, or in Excel choose File \u203a Save As \u203a "CSV UTF-8 (Comma delimited)" and upload the CSV file.',
+  toobig: () => 'That workbook is too large to open here. Please copy only the year you need into a new workbook, or save it as CSV.',
+  nosheet: () => 'We could not find a worksheet in that workbook. Check that it has a sheet with your gifts on it.',
+};
 
 async function handleFile(file) {
   if (!file) return;
   showImportError('');
-  if (/\.(xlsx|xlsm|xlsb|xls|ods|numbers)$/i.test(file.name)) {
+  if (/\.(xlsb|xls|ods|numbers)$/i.test(file.name)) {
     showImportError(EXCEL_MESSAGE);
     return;
   }
@@ -267,9 +275,14 @@ async function handleFile(file) {
     return;
   }
   try {
-    const decoded = decodeFileBytes(await file.arrayBuffer());
+    const buffer = await file.arrayBuffer();
+    const decoded = decodeFileBytes(buffer);
     if (decoded.excel) {
       showImportError(EXCEL_MESSAGE);
+      return;
+    }
+    if (decoded.zip) {
+      await loadWorkbook(buffer, file.name);
       return;
     }
     loadText(decoded.text, file.name, false);
@@ -284,6 +297,19 @@ const PARSE_ERRORS = {
   cell: (line) => `The value that starts on line ${line} is longer than ${MAX_CELL_LENGTH.toLocaleString('en-US')} characters. This usually means a quote mark (") is missing its closing partner. Fix that line in your spreadsheet and export the CSV again.`,
 };
 
+async function loadWorkbook(buffer, name) {
+  const book = await readXlsx(buffer, { maxRows: MAX_ROWS + 20, maxColumns: MAX_COLUMNS, maxCellLength: MAX_CELL_LENGTH });
+  if (book.error) {
+    const kind = book.error.kind;
+    if (PARSE_ERRORS[kind]) showImportError(PARSE_ERRORS[kind](book.error.line).replace(/^Line /, 'Row ').replace(/ on line /, ' on row ').replace(/export the CSV again/, 'try again'));
+    else if (!/\.(xlsx|xlsm)$/i.test(name)) showImportError(EXCEL_MESSAGE);
+    else showImportError((XLSX_ERRORS[kind] || XLSX_ERRORS.corrupt)());
+    return false;
+  }
+  const label = book.sheetCount > 1 ? `${name} (sheet \u201c${book.sheetName}\u201d)` : name;
+  return loadParsed({ rows: book.rows, lines: book.lines }, label, false);
+}
+
 function loadText(text, name, isSample) {
   showImportError('');
   if (text.length > MAX_FILE_BYTES) {
@@ -295,6 +321,11 @@ function loadText(text, name, isSample) {
     showImportError(PARSE_ERRORS[parsed.error.kind](parsed.error.line));
     return false;
   }
+  return loadParsed(parsed, name, isSample);
+}
+
+function loadParsed(parsed, name, isSample) {
+  showImportError('');
   if (parsed.rows.length < 2) {
     showImportError('We could not find a header row followed by at least one gift. Check that the file has column names in its first row.');
     return false;

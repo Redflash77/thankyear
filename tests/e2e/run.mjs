@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // End-to-end tests: real Chromium via Playwright, the site served under a sub-path
 // (/thankyear/, like a GitHub Pages project site) by tests/serve.mjs.
 // Run: node tests/e2e/run.mjs   (Playwright is loaded from the global npm folder if needed;
@@ -227,15 +228,30 @@ test('app: uploading a CSV through the file input; hostile names render as text'
   await context.close();
 });
 
-test('app: Excel workbooks get a clear "save as CSV" message', async () => {
+test('app: Excel .xlsx workbooks import directly; old .xls gets a clear message', async () => {
   const { context, page, problems } = await openPage();
   await page.goto(BASE + 'app.html');
   await page.click('#step-1 [data-goto="2"]');
-  await page.setInputFiles('#file-input', { name: 'gifts.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: Buffer.from([0x50, 0x4b, 0x03, 0x04, 0, 0, 0, 0]) });
+  const xlsx = readFileSync(new URL('../fixtures/excel-gifts.xlsx', import.meta.url));
+  await page.setInputFiles('#file-input', { name: 'gifts.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: xlsx });
+  await page.waitForSelector('#import-result:not([hidden])');
+  assert.ok(await page.isHidden('#import-error'));
+  const result = await page.locator('#import-result').innerText();
+  assert.match(result, /Gifts 2026/, 'names the sheet that was read');
+  await page.click('#to-review');
+  await page.waitForSelector('#step-3:not([hidden])');
+  const list = await page.locator('#donor-list').innerText();
+  assert.match(list, /Ruth & Tom Okafor/);
+  assert.match(list, /\$275\.10/, 'two gifts summed: 25.10 + 250');
+  await page.click('#step-3 [data-goto="2"]').catch(() => {});
+  await page.goto(BASE + 'app.html');
+  await page.click('#step-1 [data-goto="2"]');
+  await page.setInputFiles('#file-input', { name: 'gifts.xls', mimeType: 'application/vnd.ms-excel', buffer: Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]) });
   const msg = await page.locator('#import-error').innerText();
-  assert.match(msg, /Excel workbook/);
+  assert.match(msg, /\.xlsx/);
   assert.match(msg, /CSV/);
-  assert.ok(await page.isHidden('#import-result'));
+  await page.setInputFiles('#file-input', { name: 'broken.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: Buffer.from([0x50, 0x4b, 0x03, 0x04, 0, 0, 0, 0]) });
+  assert.match(await page.locator('#import-error').innerText(), /could not be opened/);
   assert.deepEqual(problems, []);
   await context.close();
 });

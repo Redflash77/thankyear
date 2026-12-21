@@ -173,15 +173,15 @@
       <section id="step-2" class="step" aria-labelledby="step-2-title" hidden>
         <div class="panel">
           <h2 id="step-2-title" tabindex="-1">2. Import your gifts</h2>
-          <p class="hint">Use a CSV file with one row per gift: donor name, date and amount at minimum. Exports from QuickBooks, Excel, Google Sheets, PayPal and most giving apps work.</p>
+          <p class="hint">Use an Excel workbook or a CSV file with one row per gift: donor name, date and amount at minimum. Exports from QuickBooks, Excel, Google Sheets, PayPal and most giving apps work.</p>
 
           <div class="import-grid">
             <div class="dropzone" id="dropzone">
               <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M14 6h14l10 10v26a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="#7a1f3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 6v10h10" fill="none" stroke="#7a1f3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 25h12M18 31h12M18 37h8" stroke="#7a1f3d" stroke-width="2.2" stroke-linecap="round"/></svg>
               <p class="drop-title"><strong>Drop your CSV file here</strong></p>
-              <input type="file" id="file-input" class="visually-hidden file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+              <input type="file" id="file-input" class="visually-hidden file-input" accept=".xlsx,.xlsm,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/tab-separated-values,text/plain">
               <label for="file-input" class="btn btn-primary file-btn">Choose a file</label>
-              <p class="help">CSV, TSV or TXT. Using Excel? Choose File &rsaquo; Save As &rsaquo; CSV UTF-8 first.</p>
+              <p class="help">Excel (.xlsx), CSV, TSV or TXT. For a workbook with several sheets, Thankyear reads the first sheet.</p>
             </div>
             <div class="paste-box">
               <label for="paste-input">Or paste from a spreadsheet</label>

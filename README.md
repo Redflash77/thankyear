@@ -169,7 +169,7 @@ US Letter, 0.75 in margins (from the statement's own padding; `@page` margin is 
 - Statements are in US dollars. Rows marked with another currency (a Currency column, or `€`, `£`, `C$`... in the amount) are left out with a warning. Rows whose Status says pending, failed, denied, refunded, reversed, etc. are left out with a warning. Negative amounts (refunds) are subtracted and reported; donors whose total ends at $0 or less are unselected.
 - Partial refunds recorded only in a separate column (such as Stripe's "Amount Refunded") are not read; export refunds as rows or adjust the amount.
 - QuickBooks "by customer" reports (donor name in an unlabeled first column above their gifts, "Total for ..." rows) are detected and filled down automatically. A file without any date column can be used after the user ticks "My file has no gift dates"; every row then counts in the tax year and statements print without a Date column.
-- `.xlsx` files are not read; users are told to save as CSV.
+- `.xlsx` / `.xlsm` files are read in the browser by `js/xlsx.js` (first visible sheet; ZIP read with the built-in DecompressionStream, no library). Old `.xls`, password-protected workbooks, `.ods` and `.numbers` get a "save as .xlsx or CSV" message.
 - Printing is tested in Chromium. Firefox should work; Safari's support for repeating margins on multi-page statements is weaker.
 - The app does not send email; it exports PDF (via the print dialog) and a mail-merge CSV.
 - Gift data is not saved between sessions (by design, for privacy).
