@@ -12,6 +12,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { startServer } from '../serve.mjs';
+import { config } from '../../js/config.js';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const SHOTS = join(ROOT, 'tests', 'screenshots');
@@ -312,12 +313,23 @@ test('app: free limit blocks printing and exporting more than 10 and shows the u
   const { context, page, problems } = await openPage();
   await loadSampleToReview(page);
   assert.ok(await page.isVisible('#license-free'));
-  assert.ok(await page.isVisible('#license-free .checkout-soon'), 'checkout not configured yet');
+  if (config.checkoutUrl) {
+    assert.ok(!(await page.isVisible('#license-free .checkout-soon')), 'checkout is configured: no "opens soon" note');
+  } else {
+    assert.ok(await page.isVisible('#license-free .checkout-soon'), 'checkout not configured yet');
+  }
   await page.click('#print-btn');
   assert.ok(await page.isVisible('#upgrade-panel'));
   assert.equal(await page.textContent('#upgrade-count'), '14');
-  assert.ok(await page.isVisible('#upgrade-panel .checkout-soon'));
-  assert.ok((await page.locator('#upgrade-panel .support-line').innerText()).includes('haydensbizz89@gmail.com'));
+  if (config.checkoutUrl) {
+    const buy = page.locator('#upgrade-panel .checkout-link');
+    assert.ok(await buy.isVisible(), 'buy button shown once checkout is configured');
+    assert.equal(await buy.getAttribute('href'), config.checkoutUrl);
+    assert.ok(!(await page.isVisible('#upgrade-panel .checkout-soon')));
+  } else {
+    assert.ok(await page.isVisible('#upgrade-panel .checkout-soon'));
+    assert.ok((await page.locator('#upgrade-panel .support-line').innerText()).includes('haydensbizz89@gmail.com'));
+  }
   assert.deepEqual(await page.evaluate(() => window.__prints), [], 'print dialog not opened');
   assert.equal(await page.textContent('#limited-action'), 'Print the first 10 for free');
   await page.click('#limited-action');

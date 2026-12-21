@@ -79,10 +79,16 @@ test('free limit: up to 10 donors, unlimited when unlocked', () => {
   assert.equal(applyFreeLimit([], { unlocked: false, limit: 10 }).allowed.length, 0);
 });
 
-test('config: free limit is 10, checkout off until configured, provider-agnostic', () => {
+test('config: free limit is 10, checkout URL matches its provider (or both are empty)', () => {
   assert.equal(config.freeDonorLimit, 10);
   assert.equal(config.priceLabel, '$29');
-  assert.equal(config.checkoutUrl, '');
   assert.ok(['', 'gumroad', 'stripe'].includes(config.checkoutProvider));
+  const patterns = {
+    '': /^$/,
+    gumroad: /^https:\/\/([a-z0-9-]+\.)?gumroad\.com\/l\/[A-Za-z0-9_-]+\/?$/,
+    stripe: /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/,
+  };
+  assert.match(config.checkoutUrl, patterns[config.checkoutProvider],
+    'checkoutUrl must be empty with no provider, or a product link for the chosen provider');
   assert.equal(config.analytics.provider, null);
 });
