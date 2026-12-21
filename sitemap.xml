@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- If the site address changes, update every <loc> (README.md, "Site base URL"). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://redflash77.github.io/thankyear/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/app.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/guides/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/privacy.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/terms.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/guides/donation-receipt-wording.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/guides/print-giving-statements-window-envelopes.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/guides/quickbooks-year-end-donation-statements.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://redflash77.github.io/thankyear/guides/year-end-giving-statement.html</loc><lastmod>2026-12-21</lastmod></url>
+</urlset>

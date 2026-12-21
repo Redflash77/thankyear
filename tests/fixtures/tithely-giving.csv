@@ -1,0 +1,5 @@
+Transaction Date,Donor Name,Donor Email,Giving Type,Amount,Payment Type,Status
+01/05/2026,Kelly Wright,kelly@example.com,Tithe,$120.00,Card,Completed
+02/02/2026,Kelly Wright,kelly@example.com,Missions,$30.00,Card,Completed
+03/01/2026,Marcus Hale,marcus@example.com,Tithe,$260.00,Bank,Completed
+03/08/2026,Marcus Hale,marcus@example.com,Tithe,$260.00,Bank,Refunded

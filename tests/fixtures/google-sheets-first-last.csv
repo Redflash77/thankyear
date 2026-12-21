@@ -1,0 +1,6 @@
+First Name,Last Name,Email,Street Address,City,State,Zip,Gift Date,Amount,Fund
+John & Mary,Whitaker,whitakers@example.com,4 Birch Ct,Dayton,OH,45402,1/4/2026,$100.00,General
+John & Mary,Whitaker,whitakers@example.com,4 Birch Ct,Dayton,OH,45402,4/5/2026,$100.00,General
+Esther,Nakamura,esther@example.com,77 Lake Dr,Dayton,OH,45403,2/14/2026,$300.00,Missions
+Esther,Nakamura,esther@example.com,77 Lake Dr,Dayton,OH,45403,8/2/2026,$45.00,General
+Samuel,Ortiz,,19 Hill Rd Apt 2,Kettering,OH,45429,12/20/2026,$20.00,General

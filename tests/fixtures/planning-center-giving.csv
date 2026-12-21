@@ -1,0 +1,7 @@
+Donation ID,Received,Person ID,Person,Email,Fund,Amount,Fee,Net Amount,Payment Method,Payment Status,Address,City,State,Zip
+D-101,2026-01-04 09:15,P-1,Ruth Ann Baker,ruth@example.com,General,$40.00,-$1.46,$38.54,Card,Succeeded,22 Grove St,Salem,OR,97301
+D-102,2026-01-11 09:12,P-1,Ruth Ann Baker,ruth@example.com,Missions,$40.00,-$0.40,$39.60,ACH,Succeeded,22 Grove St,Salem,OR,97301
+D-103,2026-02-01 10:02,P-2,Tom Ellis,tom@example.com,Building,"$1,000.00",$0.00,"$1,000.00",Check,Succeeded,5 River Rd,Salem,OR,97302
+D-104,2026-02-08 10:05,P-2,Tom Ellis,tom@example.com,General,$60.00,$0.00,$0.00,Card,Failed,5 River Rd,Salem,OR,97302
+D-105,2026-12-31 23:50,P-3,Ada Kim,ada@example.com,General,$300.00,-$9.00,$291.00,Card,Succeeded,9 Mill St,Keizer,OR,97303
+D-106,2027-01-02 08:00,P-3,Ada Kim,ada@example.com,General,$300.00,-$9.00,$291.00,Card,Succeeded,9 Mill St,Keizer,OR,97303

@@ -1,0 +1,339 @@
+/* The statement letter. Same rules on screen (preview) and on paper.
+   Geometry is for US Letter with 0.75in margins. The return address and the donor
+   address are placed for a standard #10 double-window envelope (letter folded in thirds):
+   return address about 0.6in from the top, donor address about 2.2in from the top,
+   both 0.75in from the left edge. */
+
+@page {
+  size: letter;
+  margin: 0; /* margins come from the statement's own padding; this also stops browsers printing URL/date headers */
+}
+
+.statement {
+  --letter-ink: #1b1b1f;
+  --letter-accent: #7a1f3d;
+  --letter-muted: #4d4850;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.75in;
+  box-sizing: border-box;
+  background: #fff;
+  color: var(--letter-ink);
+  font-family: 'Iowan Old Style', 'Charter', 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* keep top/bottom margins on every page of long statements */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.statement p {
+  margin: 0;
+}
+
+.st-return {
+  position: absolute;
+  top: 0.6in;
+  left: 0.75in;
+  width: 3.4in;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.12in;
+}
+
+.st-logo {
+  display: block;
+  max-height: 0.55in;
+  max-width: 0.9in;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.st-return-text {
+  min-width: 0;
+}
+
+.st-org {
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--letter-accent);
+}
+
+.st-org-line {
+  font-size: 9.5pt;
+  line-height: 1.3;
+}
+
+.st-org-meta {
+  position: absolute;
+  top: 0.62in;
+  right: 0.75in;
+  max-width: 3in;
+  text-align: right;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 8.5pt;
+  letter-spacing: 0.02em;
+  color: var(--letter-muted);
+}
+
+.st-rule {
+  position: absolute;
+  top: 1.42in;
+  left: 0.75in;
+  right: 0.75in;
+  border-top: 1.5pt solid var(--letter-accent);
+}
+
+.st-recipient {
+  position: absolute;
+  top: 2.2in;
+  left: 0.75in;
+  width: 3.4in;
+  max-height: 0.95in;
+  overflow: hidden;
+  font-size: 10.5pt;
+  line-height: 1.28;
+}
+
+.st-recipient-name {
+  font-weight: 600;
+}
+
+.st-info {
+  position: absolute;
+  top: 2.2in;
+  right: 0.75in;
+  width: 2.5in;
+  margin: 0;
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
+
+.st-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.15in;
+  border-bottom: 0.5pt solid #ddd;
+  padding: 1pt 0;
+}
+
+.st-info dt {
+  color: var(--letter-muted);
+}
+
+.st-info dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.st-body {
+  margin-top: 2.75in; /* body starts 3.5in from the top of the page, below the address window */
+  padding-bottom: 0.2in;
+}
+
+.st-salutation {
+  margin-bottom: 0.12in !important;
+}
+
+.st-message p {
+  margin-bottom: 0.1in;
+}
+
+.st-title {
+  font-family: inherit;
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: var(--letter-accent);
+  margin: 0.2in 0 0.08in;
+  break-after: avoid;
+}
+
+.st-gifts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.st-gifts th,
+.st-gifts td {
+  padding: 2.5pt 6pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+.st-gifts th:first-child,
+.st-gifts td:first-child {
+  padding-left: 0;
+}
+
+.st-gifts th:last-child,
+.st-gifts td:last-child {
+  padding-right: 0;
+}
+
+.st-gifts thead th {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 7.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--letter-muted);
+  border-bottom: 1pt solid var(--letter-ink);
+  padding-bottom: 4pt;
+}
+
+.st-gifts tbody td {
+  border-bottom: 0.5pt solid #dcd6d9;
+}
+
+.st-gifts tr {
+  break-inside: avoid;
+}
+
+.st-gifts .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.st-gifts .st-date {
+  white-space: nowrap;
+  width: 1.05in;
+}
+
+.st-goods-desc {
+  display: block;
+  font-size: 8.5pt;
+  color: var(--letter-muted);
+}
+
+.st-gifts .st-noncash {
+  text-align: right;
+  font-style: italic;
+  font-size: 9pt;
+}
+
+/* Chrome repeats <tfoot> on every printed page; the total should print once, after the last gift.
+   (The <thead> column headings do repeat on continuation pages, which is wanted.) */
+.st-gifts tfoot {
+  display: table-row-group;
+}
+
+.st-gifts tfoot th,
+.st-gifts tfoot td {
+  border-top: 1pt solid var(--letter-ink);
+  padding-top: 5pt;
+  font-weight: 700;
+}
+
+.st-gifts tfoot th {
+  text-align: left;
+}
+
+.st-irs {
+  margin-top: 0.16in;
+  font-size: 9.5pt;
+}
+
+.st-irs p {
+  margin-bottom: 0.05in;
+}
+
+.st-closing-line {
+  margin-top: 0.12in !important;
+}
+
+.st-signoff {
+  margin-top: 0.2in;
+  break-inside: avoid;
+}
+
+.st-sigline {
+  width: 2.6in;
+  height: 0.42in;
+  border-bottom: 0.75pt solid var(--letter-ink);
+}
+
+.st-signer {
+  margin-top: 4pt !important;
+  font-weight: 600;
+}
+
+.st-signer-title {
+  color: var(--letter-muted);
+}
+
+.st-footer {
+  margin-top: auto;
+  padding-top: 0.1in;
+  border-top: 0.5pt solid #cfc8cc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.05in 0.2in;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 7.5pt;
+  color: var(--letter-muted);
+  break-inside: avoid;
+}
+
+.st-free {
+  font-style: italic;
+}
+
+.st-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Printing ---------- */
+
+.print-root {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* Only when statements were prepared for printing; otherwise the page prints normally. */
+  body.has-print > :not(.print-root) {
+    display: none !important;
+  }
+
+  body.has-print .print-root {
+    display: block !important;
+  }
+
+  .print-root .statement {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-root .statement:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

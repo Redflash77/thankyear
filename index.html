@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Thankyear: year-end giving statements for churches and nonprofits</title>
+  <meta name="description" content="Turn your giving spreadsheet into year-end contribution statement letters for every donor, with the acknowledgment wording IRS guidance describes. Print for window envelopes or email. No account, no monthly fee, and donor data never leaves your computer. Free for 10 donors.">
+  <link rel="canonical" href="https://redflash77.github.io/thankyear/">
+  <meta name="theme-color" content="#7a1f3d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thankyear">
+  <meta property="og:title" content="Thankyear: year-end giving statements for every donor">
+  <meta property="og:description" content="Upload your giving spreadsheet, get a year-end contribution statement letter for every donor. Private: runs in your browser. Free for 10 donors, $29 one-time for unlimited.">
+  <meta property="og:url" content="https://redflash77.github.io/thankyear/">
+  <meta property="og:image" content="https://redflash77.github.io/thankyear/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thankyear: year-end giving statements for churches and nonprofits">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thankyear: year-end giving statements for every donor">
+  <meta name="twitter:description" content="Upload your giving spreadsheet, get a year-end contribution statement letter for every donor. Private: runs in your browser.">
+  <meta name="twitter:image" content="https://redflash77.github.io/thankyear/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Thankyear",
+    "url": "https://redflash77.github.io/thankyear/",
+    "image": "https://redflash77.github.io/thankyear/og-image.png",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern web browser",
+    "description": "Creates year-end contribution statement letters for every donor from a CSV of gifts. Runs entirely in the browser.",
+    "offers": [
+      { "@type": "Offer", "name": "Free (up to 10 donors per batch)", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Thankyear Full (unlimited donors, one-time)", "price": "29", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="#how">How it works</a>
+        <a class="nav-optional" href="#pricing">Pricing</a>
+        <a class="nav-optional" href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" href="app.html">Open the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">For church treasurers and nonprofit volunteers</span>
+          <h1>Year-end giving statements for every donor, from the spreadsheet you already have</h1>
+          <p class="lede">Upload your list of gifts and Thankyear writes a contribution statement letter for each donor, with the acknowledgment wording IRS guidance describes, ready to print for window envelopes or send by email. No account, no monthly fee, and donor data never leaves your computer.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="app.html">Make your statements free</a>
+            <a class="btn btn-secondary btn-lg" href="app.html#sample">See it with sample data</a>
+          </div>
+          <p class="fine">Free for up to 10 donors. Unlimited donors for <span data-price>$29</span>, one time.</p>
+          <ul class="check-list">
+            <li>Works with a CSV from QuickBooks, Excel, Google Sheets, PayPal or your giving app</li>
+            <li>Totals each donor's gifts and flags every single gift of $250 or more</li>
+            <li>Includes the goods-and-services wording the IRS requires</li>
+          </ul>
+        </div>
+        <figure class="sample-figure">
+          <div class="paper">
+            <img src="img/sample-statement.png" width="1061" height="1373" alt="A sample year-end contribution statement: church letterhead, donor address positioned for a window envelope, a thank-you message, a table of five gifts dated January to December 2026 totaling $750.00, the IRS goods-and-services statement, and a signature line.">
+          </div>
+          <figcaption>A real statement made by Thankyear from its built-in sample data. The church and donor are fictional.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The January problem</span>
+          <h2 id="problem-title">Statements shouldn't take a weekend of mail merge</h2>
+          <p class="lede">Donors who give $250 or more at one time need a written acknowledgment from you before they can deduct it, and most donors expect a year-end statement either way. For a small church or nonprofit, making them usually means hours of spreadsheet work by one volunteer.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Mail merge is fiddly</h3>
+            <p>Totals per donor need a pivot table, then a Word or Google Docs merge, then fixing letters one at a time when a name or total comes out wrong.</p>
+          </div>
+          <div class="card">
+            <h3>Accounting software stops at a report</h3>
+            <p>QuickBooks or a spreadsheet can total gifts by donor, but turning those totals into a letter for each donor usually means exporting the data and building the letters by hand.</p>
+          </div>
+          <div class="card">
+            <h3>Church software costs every month</h3>
+            <p>Church management systems can do it, but they usually mean a monthly fee and moving all your records, which is a lot for one statement a year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-rose" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2 id="how-title">Three steps, one sitting</h2>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <h3>Add your organization</h3>
+            <p>Name, address, EIN, logo and who signs. Edit the thank-you message if you like. Thankyear remembers it for next year.</p>
+          </li>
+          <li>
+            <h3>Import your gifts</h3>
+            <p>Upload or paste a CSV with one row per gift. Columns are matched automatically, gifts outside the tax year are left out, and rows it can't read are listed so nothing is missed silently.</p>
+          </li>
+          <li>
+            <h3>Review and print</h3>
+            <p>Check each donor's total and preview their letter. Print one statement per page for #10 double-window envelopes, save as PDF to email, or export a mail-merge CSV.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="irs" aria-labelledby="irs-title">
+      <div class="container two-col">
+        <div>
+          <span class="eyebrow">What the IRS requires</span>
+          <h2 id="irs-title">What a donor's acknowledgment must say</h2>
+          <p>A donor can't deduct any single contribution of <strong>$250 or more</strong> unless they have a written acknowledgment from your organization. The acknowledgment must include:</p>
+          <ul class="irs-list">
+            <li>the name of your organization;</li>
+            <li>the amount of each cash contribution, and a description (but not the value) of any non-cash contribution;</li>
+            <li>a statement that no goods or services were provided in return, if that is the case;</li>
+            <li>if goods or services were provided, a description and a good-faith estimate of their value;</li>
+            <li>if the only benefit was intangible religious benefits, a statement saying so.</li>
+          </ul>
+          <p>For cash gifts under $250, a bank record or a written communication from your organization is enough for the donor, but most donors still expect a year-end statement. One annual statement can cover all of a donor's gifts for the year. Thankyear puts each of these items in every letter, using the information in your file (for goods or services, include their value and a description).</p>
+          <p class="source">Source: IRS, <a href="https://www.irs.gov/Charities-&amp;-Non-Profits/Charitable-Organizations/Charitable-Contributions-Written-Acknowledgments" rel="noopener">Charitable contributions: written acknowledgments</a>. See also IRS Publication 1771. This is general information, not tax advice.</p>
+        </div>
+        <aside class="callout" aria-labelledby="deadline-title">
+          <h3 id="deadline-title">The timing rule</h3>
+          <p>The donor must have the acknowledgment by the <strong>earlier</strong> of the date they file their tax return or the return's due date (including extensions). That is why most organizations send statements in January.</p>
+          <h3>Gifts with something in return</h3>
+          <p>If a donor received a dinner, auction item or other benefit, add a &ldquo;Goods/Services Value&rdquo; column. Thankyear lists the value and shows the deductible amount (the gift minus the value received).</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band band-rose" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Privacy</span>
+          <h2 id="privacy-title">Your donor list stays on your computer</h2>
+          <p class="lede">Giving records are sensitive. Thankyear is built so they never leave the browser you're using.</p>
+        </div>
+        <div class="privacy-grid">
+          <div class="privacy-item">
+            <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="17" fill="#fff"/><rect x="11" y="16" width="14" height="11" rx="2" fill="none" stroke="#7a1f3d" stroke-width="2"/><path d="M13.5 16v-3a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#7a1f3d" stroke-width="2"/></svg>
+            <div>
+              <h3>Nothing is uploaded</h3>
+              <p>Your file is read by your own browser. There is no Thankyear server that receives it, no account and no database.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="17" fill="#fff"/><path d="M10 21a6 6 0 0 1 2-11.6 7 7 0 0 1 13 2.1A5 5 0 0 1 25 21" fill="none" stroke="#7a1f3d" stroke-width="2" stroke-linecap="round"/><path d="m12 27 12-12" stroke="#7a1f3d" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <h3>Works offline once loaded</h3>
+              <p>After the page has loaded you can disconnect from the internet and keep working.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="17" fill="#fff"/><path d="M11 12h14M11 18h14M11 24h9" stroke="#7a1f3d" stroke-width="2" stroke-linecap="round"/></svg>
+            <div>
+              <h3>Only your settings are remembered</h3>
+              <p>Your organization's name, address, logo and letter text are saved in this browser so you don't retype them. Gift data is not saved; it is cleared when you close the tab.</p>
+            </div>
+          </div>
+          <div class="privacy-item">
+            <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="17" fill="#fff"/><path d="M12 18.5l4 4 8-9" fill="none" stroke="#0e7c66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <h3>Locked down by design</h3>
+              <p>The site's security policy blocks the page from connecting to other websites, so the app has nowhere to send your data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pricing</span>
+          <h2 id="pricing-title">Try it on your own data for free</h2>
+          <p class="lede">Every feature works in the free version. Pay only if you have more than 10 donors and it does the job.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-card">
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <ul class="check-list">
+              <li>Every feature, on your own data</li>
+              <li>Print or export up to 10 donors at a time</li>
+              <li>Preview every donor's statement</li>
+              <li>Small &ldquo;Prepared with Thankyear (free version)&rdquo; footer</li>
+            </ul>
+            <a class="btn btn-secondary" href="app.html">Make your statements free</a>
+          </div>
+          <div class="price-card featured">
+            <span class="badge">One-time payment</span>
+            <h3>Thankyear Full</h3>
+            <p class="price"><span data-price>$29</span> <small>once, per organization</small></p>
+            <ul class="check-list">
+              <li>Unlimited donors</li>
+              <li>No &ldquo;free version&rdquo; footer</li>
+              <li>Summary and mail-merge CSV exports for every donor</li>
+              <li>Includes updates through the 2027 statement season</li>
+              <li>No subscription and no account</li>
+            </ul>
+            <a class="btn btn-primary" href="app.html" data-checkout>Unlock unlimited</a>
+          </div>
+        </div>
+        <p class="guarantee"><strong>30-day money-back guarantee.</strong> If Thankyear doesn't work for you, ask for a refund within 30 days of purchase and you'll get your money back.<span data-support-email> Email <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a>.</span></p>
+      </div>
+    </section>
+
+    <section class="band band-rose" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Questions</span>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Can I use it with QuickBooks?</summary>
+            <div class="answer">
+              <p>Yes. Run a report in QuickBooks that lists each donation with the donor's name, date and amount (a sales or transaction detail report filtered to your donation items or accounts works), export it to Excel, and save it as CSV. If the report groups gifts under each donor's name instead of repeating the name on every row, tick &ldquo;Fill blank donor names from the row above&rdquo; when you import.</p>
+            </div>
+          </details>
+          <details>
+            <summary>My gifts are in Excel or Google Sheets. Does that work?</summary>
+            <div class="answer">
+              <p>Yes. In Excel choose File &rsaquo; Save As &rsaquo; CSV UTF-8. In Google Sheets choose File &rsaquo; Download &rsaquo; Comma-separated values. You can also copy the cells (with the header row) and paste them straight into Thankyear. Thankyear can't open .xlsx files directly.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What envelopes do I need?</summary>
+            <div class="answer">
+              <p>Standard #10 double-window envelopes. Print on US Letter paper at 100% scale, fold in thirds, and your organization's address and the donor's address show through the windows. Plain envelopes work too if you prefer to address them yourself.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I email statements instead of mailing them?</summary>
+            <div class="answer">
+              <p>Yes, in two ways. Choose &ldquo;Save as PDF&rdquo; in the print dialog to get the letters as a PDF, or export the mail-merge CSV (first name, email, total and a list of gifts for each donor) and use it with your email program or a Word mail merge. Thankyear doesn't send email itself.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Is our donor data safe?</summary>
+            <div class="answer">
+              <p>Your file is processed entirely inside your browser and never uploaded. Thankyear has no server that receives it, and gift data isn't stored after you close the tab. Only your organization settings are saved, in your own browser. See the <a href="privacy.html">privacy policy</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What about non-cash gifts?</summary>
+            <div class="answer">
+              <p>Leave the amount blank and describe the item in a &ldquo;Description&rdquo; column (for example &ldquo;Upright piano&rdquo;). The statement lists the description without a dollar value, because the IRS says the organization describes non-cash gifts and the donor determines their value.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if a donor received something for their gift?</summary>
+            <div class="answer">
+              <p>Add a &ldquo;Goods/Services Value&rdquo; column with your good-faith estimate (for example the value of a gala dinner) and describe it in the &ldquo;Description&rdquo; column. That donor's statement shows the value received and the deductible amount, and its IRS wording changes to match.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can more than one person at our organization use it?</summary>
+            <div class="answer">
+              <p>Yes. One purchase covers one organization. Anyone helping with your organization's statements can use it; enter the unlock code from your purchase on each computer you use.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if it doesn't work for us?</summary>
+            <div class="answer">
+              <p>Try it free on your own data first: everything works for up to 10 donors. If you buy and it doesn't work for you, ask for a refund within 30 days and you'll get your money back.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Is this tax advice?</summary>
+            <div class="answer">
+              <p>No. Thankyear formats the information your records already contain and includes the standard IRS wording. It isn't tax or legal advice. If you're unsure about a particular gift, ask a tax professional or see IRS Publication 1771.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-wine final-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">Get this year's statements done</h2>
+        <p class="lede">Start with your own file. It's free for up to 10 donors, and nothing is uploaded.</p>
+        <a class="btn btn-on-dark btn-lg" href="app.html">Make your statements free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+          <p>Year-end giving statements for churches and nonprofits.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="app.html">Open the app</a></li>
+          <li><a href="guides/index.html">Guides</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-support-email>Contact and support: <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a></p>
+      <p class="footer-note">&copy; <span data-year>2026</span> Thankyear. Not tax or legal advice. Not affiliated with the IRS.</p>
+    </div>
+  </footer>
+</body>
+</html>

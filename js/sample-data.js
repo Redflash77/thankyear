@@ -1,0 +1,61 @@
+// SAMPLE DATA: entirely fictional donors, addresses and gifts, for trying Thankyear.
+// "Sampleton, OH" and the 001xx ZIP codes do not exist; emails use reserved example domains.
+export const SAMPLE_FILENAME = 'thankyear-sample-gifts.csv';
+
+export const SAMPLE_CSV = `Donor ID,First Name,Last Name,Email,Address,City,State,ZIP,Date,Amount,Fund,Method,Check #,Description,Goods/Services Value
+1001,Margaret,Ellison,margaret.ellison@example.com,14 Willow Lane,Sampleton,OH,00101,01/04/2026,100.00,General Fund,Check,2041,,
+1002,Daniel & Rosa,Whitfield,whitfields@example.com,202 Orchard Street,Sampleton,OH,00101,01/11/2026,50.00,General Fund,Online,,,
+1011,Joseph,Nakamura,j.nakamura@example.com,412 Cedar Street,Sampleton,OH,00104,01/04/2026,150.00,General Fund,Online,,,
+1004,Evelyn,Park,evelyn.park@example.org,"318 Maple Avenue, Apt 4",Sampleton,OH,00102,01/18/2026,25.00,General Fund,Online,,,
+1007,Samuel & Grace,Lindqvist,lindqvist.family@example.com,5 Chapel Hill Road,Sampleton,OH,00104,01/25/2026,400.00,General Fund,ACH,,,
+1005,Harold,Brandt,,77 Mill Road,Sampleton,OH,00103,02/01/2026,200.00,General Fund,Check,3301,,
+1002,Daniel & Rosa,Whitfield,whitfields@example.com,202 Orchard Street,Sampleton,OH,00101,02/08/2026,50.00,General Fund,Online,,,
+1014,Ruth,Delacroix,ruth.delacroix@example.com,56 Primrose Path,Sampleton,OH,00105,02/15/2026,60.00,General Fund,Check,415,,
+1010,Bethany,Collins,bethany.collins@example.net,23 Lantern Way,Sampleton,OH,00103,02/22/2026,20.00,General Fund,Cash,,,
+1003,Thomas,Okonkwo,t.okonkwo@example.com,9 Birch Court,Sampleton,OH,00102,03/01/2026,"$1,200.00",Building Fund,ACH,,,
+1002,Daniel & Rosa,Whitfield,whitfields@example.com,202 Orchard Street,Sampleton,OH,00101,03/08/2026,50.00,General Fund,Online,,,
+1008,Priya,Raman,priya.raman@example.com,61 Sycamore Street,Sampleton,OH,00101,03/15/2026,30.00,General Fund,Online,,,
+1013,,Cedar Valley Hardware LLC,giving@example.com,100 Main Street,Sampleton,OH,00101,03/29/2026,250.00,Youth Ministry,Check,8712,,
+1001,Margaret,Ellison,margaret.ellison@example.com,14 Willow Lane,Sampleton,OH,00101,04/05/2026,100.00,General Fund,Check,2088,,
+1006,Lucia,Moreno,lucia.moreno@example.com,1450 Hillcrest Drive,Sampleton,OH,00102,04/05/2026,500.00,Easter Offering,Check,774,,
+1011,Joseph,Nakamura,j.nakamura@example.com,412 Cedar Street,Sampleton,OH,00104,04/12/2026,150.00,General Fund,Online,,,
+1009,Walter,Abernathy,,890 River Bend Road,Sampleton,OH,00105,05/03/2026,"$1,000.00",Building Fund,Check,1170,,
+1004,Evelyn,Park,evelyn.park@example.org,"318 Maple Avenue, Apt 4",Sampleton,OH,00102,05/17/2026,25.00,General Fund,Online,,,
+1014,Ruth,Delacroix,ruth.delacroix@example.com,56 Primrose Path,Sampleton,OH,00105,06/07/2026,,In-kind,,,Upright piano for the fellowship hall,
+1002,Daniel & Rosa,Whitfield,whitfields@example.com,202 Orchard Street,Sampleton,OH,00101,06/14/2026,250.00,Building Fund,Check,5512,,
+1007,Samuel & Grace,Lindqvist,lindqvist.family@example.com,5 Chapel Hill Road,Sampleton,OH,00104,06/28/2026,400.00,General Fund,ACH,,,
+1010,Bethany,Collins,bethany.collins@example.net,23 Lantern Way,Sampleton,OH,00103,07/05/2026,20.00,General Fund,Cash,,,
+1001,Margaret,Ellison,margaret.ellison@example.com,14 Willow Lane,Sampleton,OH,00101,07/12/2026,300.00,Building Fund,Check,2133,,
+1011,Joseph,Nakamura,j.nakamura@example.com,412 Cedar Street,Sampleton,OH,00104,07/19/2026,150.00,General Fund,Online,,,
+1005,Harold,Brandt,,77 Mill Road,Sampleton,OH,00103,08/02/2026,200.00,General Fund,Check,3388,,
+1004,Evelyn,Park,evelyn.park@example.org,"318 Maple Avenue, Apt 4",Sampleton,OH,00102,08/16/2026,25.00,General Fund,Online,,,
+1012,Naomi,Fischer,naomi.fischer@example.org,7 Meadow Lane,Sampleton,OH,00102,08/30/2026,"$2,500.00",Building Fund,Check,6021,,
+1003,Thomas,Okonkwo,t.okonkwo@example.com,9 Birch Court,Sampleton,OH,00102,09/06/2026,40.00,General Fund,Cash,,,
+1008,Priya,Raman,priya.raman@example.com,61 Sycamore Street,Sampleton,OH,00101,09/20/2026,30.00,General Fund,Online,,,
+1013,,Cedar Valley Hardware LLC,giving@example.com,100 Main Street,Sampleton,OH,00101,09/26/2026,500.00,Fall Gala,Check,8890,Gala dinner for two,120.00
+1001,Margaret,Ellison,margaret.ellison@example.com,14 Willow Lane,Sampleton,OH,00101,10/04/2026,100.00,General Fund,Check,2190,,
+1011,Joseph,Nakamura,j.nakamura@example.com,412 Cedar Street,Sampleton,OH,00104,10/11/2026,150.00,General Fund,Online,,,
+1006,Lucia,Moreno,lucia.moreno@example.com,1450 Hillcrest Drive,Sampleton,OH,00102,10/18/2026,45.00,General Fund,Cash,,,
+1014,Ruth,Delacroix,ruth.delacroix@example.com,56 Primrose Path,Sampleton,OH,00105,11/08/2026,60.00,General Fund,Check,452,,
+1002,Daniel & Rosa,Whitfield,whitfields@example.com,202 Orchard Street,Sampleton,OH,00101,11/22/2026,75.00,Benevolence,Online,,,
+1007,Samuel & Grace,Lindqvist,lindqvist.family@example.com,5 Chapel Hill Road,Sampleton,OH,00104,11/29/2026,400.00,General Fund,ACH,,,
+1004,Evelyn,Park,evelyn.park@example.org,"318 Maple Avenue, Apt 4",Sampleton,OH,00102,12/06/2026,60.00,Missions,Online,,,
+1001,Margaret,Ellison,margaret.ellison@example.com,14 Willow Lane,Sampleton,OH,00101,12/13/2026,150.00,Missions,Check,2231,,
+1005,Harold,Brandt,,77 Mill Road,Sampleton,OH,00103,12/20/2026,100.00,Christmas Offering,Cash,,,
+1009,Walter,Abernathy,,890 River Bend Road,Sampleton,OH,00105,12/24/2026,250.00,Christmas Offering,Check,1199,,
+1010,Bethany,Collins,bethany.collins@example.net,23 Lantern Way,Sampleton,OH,00103,12/24/2026,35.00,Christmas Offering,Cash,,,
+1008,Priya,Raman,priya.raman@example.com,61 Sycamore Street,Sampleton,OH,00101,12/28/2025,100.00,General Fund,Online,,,
+1011,Joseph,Nakamura,j.nakamura@example.com,412 Cedar Street,Sampleton,OH,00104,12/31/2025,150.00,General Fund,Online,,,
+`;
+
+/** Fictional organization used only for screenshots and the landing-page sample image. */
+export const SAMPLE_ORG = {
+  orgName: 'Sampleton Community Church',
+  street: '100 Church Street',
+  city: 'Sampleton',
+  state: 'OH',
+  zip: '00101',
+  ein: '12-3456789',
+  signerName: 'Jordan Reyes',
+  signerTitle: 'Treasurer',
+};

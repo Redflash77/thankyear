@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #1b1b1f; }
+.og { width: 1200px; height: 630px; display: grid; grid-template-columns: 640px 1fr; background: linear-gradient(135deg, #f7eef1 0%, #fbf6f8 60%, #ffffff 100%); position: relative; overflow: hidden; }
+.og::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #7a1f3d; }
+.copy { padding: 64px 0 0 72px; }
+.brand { display: flex; align-items: center; gap: 16px; font: 700 44px/1 'Iowan Old Style', Charter, 'Bitstream Charter', Georgia, serif; }
+h1 { font: 700 58px/1.08 'Iowan Old Style', Charter, 'Bitstream Charter', Georgia, serif; letter-spacing: -0.01em; margin: 44px 0 22px; }
+p { font-size: 25px; line-height: 1.45; color: #57525c; margin: 0 0 30px; max-width: 540px; }
+.price { display: inline-block; font-weight: 700; font-size: 22px; color: #fff; background: #7a1f3d; border-radius: 10px; padding: 12px 20px; }
+.paper { position: relative; }
+.paper img { position: absolute; left: 30px; top: 56px; width: 480px; border-radius: 6px; box-shadow: 0 2px 6px rgba(27,27,31,.08), 0 30px 70px rgba(94,23,48,.25); border: 1px solid #e4dde1; }

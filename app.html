@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Make your year-end giving statements · Thankyear</title>
+  <meta name="description" content="Upload your giving spreadsheet and print a year-end contribution statement letter for every donor. Runs in your browser; donor data never leaves your computer.">
+  <link rel="canonical" href="https://redflash77.github.io/thankyear/app.html">
+  <meta name="theme-color" content="#7a1f3d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/statement.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="app-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="index.html#how">How it works</a>
+        <a class="nav-optional" href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="container">
+      <div class="app-intro">
+        <h1>Year-end giving statements</h1>
+        <p class="privacy-note">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 1.8 3.5 4.3v5.2c0 4.1 2.8 7.4 6.5 8.7 3.7-1.3 6.5-4.6 6.5-8.7V4.3L10 1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m6.9 10 2.2 2.2 4-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Private by design: your file is read inside this browser and is never uploaded.</span>
+        </p>
+      </div>
+
+      <nav class="stepper-nav" aria-label="Steps">
+        <ol class="stepper" id="stepper">
+          <li><button type="button" class="stepper-btn" data-goto="1" aria-current="step"><span class="step-num" aria-hidden="true">1</span><span class="step-label">Organization</span></button></li>
+          <li><button type="button" class="stepper-btn" data-goto="2"><span class="step-num" aria-hidden="true">2</span><span class="step-label">Import gifts</span></button></li>
+          <li><button type="button" class="stepper-btn" data-goto="3"><span class="step-num" aria-hidden="true">3</span><span class="step-label">Review and print</span></button></li>
+        </ol>
+      </nav>
+
+      <!-- STEP 1 -->
+      <section id="step-1" class="step" aria-labelledby="step-1-title">
+        <div class="panel">
+          <h2 id="step-1-title" tabindex="-1">1. Your organization</h2>
+          <p class="hint">These details appear on every statement. They are saved in this browser only, so you type them once.</p>
+
+          <fieldset class="group">
+            <legend>Organization</legend>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="set-orgName">Organization name</label>
+                <input id="set-orgName" data-setting="orgName" type="text" autocomplete="organization" placeholder="e.g. Grace Fellowship Church">
+              </div>
+              <div class="field span-2">
+                <label for="set-street">Street address</label>
+                <input id="set-street" data-setting="street" type="text" autocomplete="address-line1">
+              </div>
+              <div class="field">
+                <label for="set-city">City</label>
+                <input id="set-city" data-setting="city" type="text" autocomplete="address-level2">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="set-state">State</label>
+                  <input id="set-state" data-setting="state" type="text" autocomplete="address-level1" maxlength="20">
+                </div>
+                <div class="field">
+                  <label for="set-zip">ZIP</label>
+                  <input id="set-zip" data-setting="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10">
+                </div>
+              </div>
+              <div class="field">
+                <label for="set-ein">EIN <span class="optional">(optional)</span></label>
+                <input id="set-ein" data-setting="ein" type="text" inputmode="numeric" placeholder="12-3456789" aria-describedby="ein-help ein-error" maxlength="12">
+                <p id="ein-help" class="help">Your federal Employer Identification Number, format NN-NNNNNNN.</p>
+                <p id="ein-error" class="field-error" hidden>That doesn't look like an EIN. It should be 9 digits, like 12-3456789.</p>
+              </div>
+              <div class="field">
+                <span class="label" id="logo-label">Logo <span class="optional">(optional)</span></span>
+                <div class="logo-row">
+                  <img id="logo-preview" class="logo-preview" alt="Your logo" hidden>
+                  <input type="file" id="logo-input" class="visually-hidden file-input" accept="image/png,image/jpeg,image/webp" aria-labelledby="logo-label">
+                  <label for="logo-input" class="btn btn-secondary btn-sm file-btn">Choose image</label>
+                  <button type="button" id="logo-remove" class="btn btn-quiet btn-sm" hidden>Remove</button>
+                </div>
+                <p class="help">PNG, JPEG or WebP, up to 1 MB. Prints about half an inch tall.</p>
+                <p id="logo-status" class="field-error" role="status"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Who signs the letter</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="set-signerName">Signer name</label>
+                <input id="set-signerName" data-setting="signerName" type="text" autocomplete="name" placeholder="e.g. Pat Morgan">
+              </div>
+              <div class="field">
+                <label for="set-signerTitle">Signer title</label>
+                <input id="set-signerTitle" data-setting="signerTitle" type="text" placeholder="e.g. Treasurer">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Statement</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="set-taxYear">Tax year</label>
+                <input id="set-taxYear" data-setting="taxYear" type="number" min="1990" max="2200" step="1" inputmode="numeric" aria-describedby="year-help">
+                <p class="help" id="year-help">Only gifts dated in this year are included.</p>
+              </div>
+              <div class="field">
+                <label for="set-statementDate">Statement date</label>
+                <input id="set-statementDate" data-setting="statementDate" type="date">
+              </div>
+              <div class="field span-2">
+                <label for="set-message">Letter message</label>
+                <textarea id="set-message" data-setting="message" rows="6" aria-describedby="message-help"></textarea>
+                <p id="message-help" class="help">Filled in for each donor:
+                  <code>{first_name}</code> <code>{name}</code> <code>{year}</code> <code>{total}</code> <code>{org_name}</code>.
+                  Leave a blank line between paragraphs.</p>
+                <p><button type="button" id="message-reset" class="btn btn-quiet btn-sm">Restore the default message</button></p>
+              </div>
+              <div class="field">
+                <label for="set-closingLine">Closing line <span class="optional">(optional)</span></label>
+                <input id="set-closingLine" data-setting="closingLine" type="text">
+              </div>
+              <div class="field">
+                <label for="set-signOff">Sign-off</label>
+                <input id="set-signOff" data-setting="signOff" type="text">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>IRS goods-and-services statement</legend>
+            <p class="help">Every acknowledgment must say whether the donor received anything in return. If some gifts came with goods or services (a dinner ticket, for example), include a &ldquo;Goods/Services Value&rdquo; column and those statements list it automatically.</p>
+            <div class="radio-cards">
+              <label class="radio-card">
+                <input type="radio" name="irsWording" value="religious" data-setting="irsWording">
+                <span><strong>Church or other religious organization</strong>
+                  <span class="radio-quote">&ldquo;No goods or services were provided in exchange for these contributions other than intangible religious benefits.&rdquo;</span></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="irsWording" value="none" data-setting="irsWording">
+                <span><strong>Other nonprofit</strong>
+                  <span class="radio-quote">&ldquo;No goods or services were provided in exchange for these contributions.&rdquo;</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="step-actions">
+            <p class="save-status" id="save-status" role="status"></p>
+            <button type="button" class="btn btn-primary btn-lg" data-goto="2">Next: import gifts</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step-2" class="step" aria-labelledby="step-2-title" hidden>
+        <div class="panel">
+          <h2 id="step-2-title" tabindex="-1">2. Import your gifts</h2>
+          <p class="hint">Use a CSV file with one row per gift: donor name, date and amount at minimum. Exports from QuickBooks, Excel, Google Sheets, PayPal and most giving apps work.</p>
+
+          <div class="import-grid">
+            <div class="dropzone" id="dropzone">
+              <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M14 6h14l10 10v26a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="#7a1f3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M28 6v10h10" fill="none" stroke="#7a1f3d" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 25h12M18 31h12M18 37h8" stroke="#7a1f3d" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <p class="drop-title"><strong>Drop your CSV file here</strong></p>
+              <input type="file" id="file-input" class="visually-hidden file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+              <label for="file-input" class="btn btn-primary file-btn">Choose a file</label>
+              <p class="help">CSV, TSV or TXT. Using Excel? Choose File &rsaquo; Save As &rsaquo; CSV UTF-8 first.</p>
+            </div>
+            <div class="paste-box">
+              <label for="paste-input">Or paste from a spreadsheet</label>
+              <textarea id="paste-input" rows="6" placeholder="Select the cells including the header row, copy, and paste here." spellcheck="false"></textarea>
+              <button type="button" id="paste-use" class="btn btn-secondary">Use pasted data</button>
+            </div>
+          </div>
+
+          <div class="sample-row">
+            <button type="button" id="sample-load" class="btn btn-secondary">Try sample data</button>
+            <span class="help">14 fictional donors and 43 gifts, to see how it works.</span>
+            <button type="button" id="sample-download" class="btn btn-quiet btn-sm">Download the sample CSV</button>
+          </div>
+
+          <div id="import-error" class="alert alert-error" role="alert" hidden></div>
+
+          <div id="import-result" hidden>
+            <div class="file-banner" id="file-banner">
+              <span>Loaded <strong id="file-name"></strong></span>
+              <span class="sample-tag" id="sample-tag" hidden>Sample data: fictional donors</span>
+              <span class="file-stats" id="file-stats"></span>
+            </div>
+
+            <h3>Match your columns</h3>
+            <p class="hint">We matched these from your header row. Check each one and change any that are wrong.</p>
+            <div class="mapping-grid" id="mapping-grid"></div>
+            <label class="check-line">
+              <input type="checkbox" id="fill-down">
+              <span>Fill blank donor names from the row above (for reports grouped by donor, like some QuickBooks reports)</span>
+            </label>
+            <label class="check-line" id="no-dates-line" hidden>
+              <input type="checkbox" id="no-dates">
+              <span>My file has no gift dates (for example, one yearly total per donor). Count every row as a gift in the tax year.</span>
+            </label>
+            <div id="mapping-problems" class="alert alert-error" role="alert" hidden></div>
+
+            <h3>What we found</h3>
+            <ul class="findings" id="findings"></ul>
+
+            <h3>First rows, as we read them</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Preview of the first rows">
+              <table class="data-table" id="preview-table"></table>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-quiet" data-goto="1">Back</button>
+            <button type="button" class="btn btn-primary btn-lg" id="to-review" data-goto="3" disabled>Next: review statements</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step-3" class="step" aria-labelledby="step-3-title" hidden>
+        <h2 id="step-3-title" tabindex="-1">3. Review and print</h2>
+
+        <div class="summary-cards" id="summary">
+          <div class="stat"><span class="stat-label">Donors</span><span class="stat-value" id="sum-donors">0</span></div>
+          <div class="stat"><span class="stat-label">Gifts</span><span class="stat-value" id="sum-gifts">0</span></div>
+          <div class="stat"><span class="stat-label">Total given</span><span class="stat-value" id="sum-total">$0.00</span></div>
+          <div class="stat"><span class="stat-label">Donors with a single gift of $250+</span><span class="stat-value" id="sum-large">0</span></div>
+        </div>
+
+        <div id="org-missing" class="alert alert-warn" hidden>
+          <span>Your organization name is empty, so statements show a placeholder.</span>
+          <button type="button" class="btn btn-quiet btn-sm" data-goto="1">Add your details in step 1</button>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-primary btn-lg" id="print-btn">Print selected statements</button>
+          <button type="button" class="btn btn-secondary" id="export-summary">Export summary CSV</button>
+          <button type="button" class="btn btn-secondary" id="export-merge">Export mail-merge CSV</button>
+        </div>
+        <details class="print-tips">
+          <summary>Printing and emailing tips</summary>
+          <ul>
+            <li>In the print dialog choose <strong>Letter</strong> paper and <strong>100%</strong> scale (not &ldquo;Fit to page&rdquo;).</li>
+            <li>Each donor starts on a new page. Fold in thirds: the addresses line up with a standard #10 double-window envelope.</li>
+            <li>To email statements, choose <strong>Save as PDF</strong> in the print dialog, or export the mail-merge CSV for your email or Word mail merge.</li>
+          </ul>
+        </details>
+
+        <div id="license-free" class="license-note" hidden>
+          <div>
+            <p><strong>Free version:</strong> print or export up to <span data-free-limit>10</span> donors at a time. Free statements carry a small &ldquo;free version&rdquo; footer.</p>
+            <p class="help support-line" data-support-email hidden>To buy the unlimited version before checkout opens, email <a class="support-link" href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a>.</p>
+          </div>
+          <div class="license-actions">
+            <a class="btn btn-primary btn-sm checkout-link" href="#" hidden>Unlock unlimited</a>
+            <span class="soon-pill checkout-soon" hidden>Checkout opens soon</span>
+          </div>
+        </div>
+        <p id="license-full" class="license-note license-ok" hidden>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 10.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Thankyear Full is unlocked in this browser. Thank you for your support.</span>
+        </p>
+
+        <section id="upgrade-panel" class="upgrade" tabindex="-1" aria-labelledby="upgrade-title" hidden>
+          <h3 id="upgrade-title">Unlock all <span id="upgrade-count">0</span> statements for <span data-price>$29</span></h3>
+          <p>The free version prints and exports up to <span data-free-limit>10</span> donors at a time. <strong>Thankyear Full</strong> removes the limit and the &ldquo;free version&rdquo; footer for your organization: <span data-price>$29</span> once, no subscription, with a 30-day money-back guarantee.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary checkout-link" href="#" hidden>Unlock now</a>
+            <span class="soon-pill checkout-soon" hidden>Checkout opens soon</span>
+            <button type="button" class="btn btn-secondary" id="limited-action">Print the first 10 for free</button>
+          </div>
+          <p class="help support-line" data-support-email hidden>Want to buy before checkout opens? Email <a class="support-link" href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a> and we will set you up.</p>
+          <button type="button" class="btn btn-quiet btn-sm" id="upgrade-close">Not now</button>
+        </section>
+
+        <details class="unlock-box" id="unlock-box">
+          <summary>Already purchased? Enter your unlock code</summary>
+          <form id="unlock-form" class="unlock-form" novalidate>
+            <label for="unlock-input">Unlock code: your Gumroad license key, or the code shown on your thank-you page</label>
+            <div class="inline-field">
+              <input id="unlock-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="ABCD1234-EF567890-ABCD1234-EF567890">
+              <button type="submit" class="btn btn-secondary">Unlock</button>
+            </div>
+            <p id="unlock-msg" class="help" role="status"></p>
+          </form>
+        </details>
+
+        <div class="review-grid">
+          <div class="panel donor-panel">
+            <div class="list-tools">
+              <label for="donor-search" class="visually-hidden">Search donors</label>
+              <input id="donor-search" type="search" placeholder="Search donors" autocomplete="off">
+              <div class="select-tools">
+                <button type="button" class="btn btn-quiet btn-sm" id="select-all">Select all</button>
+                <button type="button" class="btn btn-quiet btn-sm" id="select-none">Select none</button>
+                <span class="selected-count" id="selected-count" role="status"></span>
+              </div>
+            </div>
+            <ul class="donor-list" id="donor-list" aria-label="Donors"></ul>
+            <p class="help list-empty" id="list-empty" hidden>No donors match your search.</p>
+            <p class="help list-more" id="list-more" hidden></p>
+          </div>
+
+          <div class="preview-panel" id="preview-panel">
+            <div class="preview-head">
+              <h3 id="preview-title" tabindex="-1">Preview</h3>
+              <span class="help">This is exactly what prints.</span>
+            </div>
+            <div class="preview-frame" id="preview-frame">
+              <div class="preview-sizer" id="preview-sizer">
+                <div class="preview-scale" id="preview-scale"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-quiet" data-goto="2">Back to import</button>
+        </div>
+      </section>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+          <p>Year-end giving statements for churches and nonprofits. Not tax or legal advice.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="guides/index.html">Guides</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-support-email>Questions, help or refunds: email <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+</body>
+</html>

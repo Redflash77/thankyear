@@ -1,0 +1,14 @@
+# Security headers for Cloudflare Pages and Netlify (GitHub Pages ignores this file;
+# there, the CSP <meta> tag in each page applies, but frame-ancestors/X-Frame-Options cannot be set).
+# The sha256 in style-src allows only the exact inline <style> block of 404.html (see README.md).
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'sha256-F9ghvak3TsLlHpx4bNvuODYU1MBZUc8DCIhdq2cGVUU='; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/thanks.html
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store

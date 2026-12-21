@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Thank you · Thankyear</title>
+  <meta name="description" content="Unlock Thankyear Full after your purchase.">
+  <meta name="theme-color" content="#7a1f3d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/thanks.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="btn btn-primary btn-sm" href="app.html">Open the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1 id="thanks-title" tabindex="-1">Thank you</h1>
+        <p>Your support keeps Thankyear independent and private.</p>
+      </div>
+    </section>
+
+    <div class="container prose">
+      <noscript><p class="review-note">Please turn on JavaScript to unlock Thankyear.</p></noscript>
+
+      <section id="thanks-ok" hidden aria-labelledby="ok-title">
+        <h2 id="ok-title">Thankyear Full is unlocked in this browser</h2>
+        <p>Unlimited donors are now available, and statements no longer carry the &ldquo;free version&rdquo; footer. Unlocked with your <span id="unlock-provider">purchase</span>.</p>
+        <p><strong>Save this unlock code.</strong> To use Thankyear on another computer or browser, open the app, choose &ldquo;Already purchased? Enter your unlock code&rdquo; and paste it.</p>
+        <div class="code-box">
+          <code id="unlock-code"></code>
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-code">Copy code</button>
+        </div>
+        <p class="status-text" id="copy-status" role="status"></p>
+        <p><a class="btn btn-primary btn-lg" href="app.html">Open Thankyear</a></p>
+      </section>
+
+      <section id="thanks-enter" hidden aria-labelledby="enter-title">
+        <h2 id="enter-title">Unlock Thankyear Full</h2>
+        <p id="thanks-bad" class="alert alert-error" hidden>The code in this link isn't in a format we recognise, so nothing was unlocked. Paste your license key below instead.</p>
+        <p>Paste the license key from your purchase receipt (it looks like <code>ABCD1234-EF567890-ABCD1234-EF567890</code>).</p>
+        <form id="key-form" class="unlock-form" novalidate>
+          <label for="key-input">License key</label>
+          <div class="inline-field">
+            <input id="key-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="ABCD1234-EF567890-ABCD1234-EF567890">
+            <button type="submit" class="btn btn-primary">Unlock</button>
+          </div>
+          <p id="key-msg" class="help" role="status"></p>
+        </form>
+        <p>Haven't bought yet? <a href="app.html">Use the free version</a> for up to 10 donors at a time.</p>
+      </section>
+
+      <p data-support-email>Questions or a refund? Email <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a> and include your receipt.</p>
+      <p class="help">Thankyear checks the format of the code on this page only; nothing is sent anywhere.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+          <p>Year-end giving statements for churches and nonprofits.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="app.html">Open the app</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-support-email>Contact and support: <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a></p>
+      <p class="footer-note">Not tax or legal advice.</p>
+    </div>
+  </footer>
+</body>
+</html>

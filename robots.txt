@@ -1,0 +1,13 @@
+# NOTE: crawlers only read robots.txt at the root of a host (https://redflash77.github.io/robots.txt).
+# While Thankyear is a GitHub Pages project site under /thankyear/, this file has no effect: thanks.html
+# and 404.html are kept out of search results by their <meta name="robots" content="noindex"> tags,
+# and the sitemap should be submitted in Google Search Console (URL-prefix property
+# https://redflash77.github.io/thankyear/). The rules below take effect if the site moves to its
+# own domain, where this file is served at the root.
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /tests/
+Disallow: /tools/
+
+Sitemap: https://redflash77.github.io/thankyear/sitemap.xml
