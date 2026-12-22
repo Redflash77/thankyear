@@ -14,6 +14,10 @@ import { join, resolve } from 'node:path';
 import { startServer } from '../serve.mjs';
 import { config } from '../../js/config.js';
 
+// Analytics is optional (tools/set-analytics.sh). When on, only these hosts may be contacted.
+const ANALYTICS_ON = config.analytics.provider === 'cloudflare';
+const ANALYTICS_HOSTS = ['https://static.cloudflareinsights.com/', 'https://cloudflareinsights.com/'];
+
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const SHOTS = join(ROOT, 'tests', 'screenshots');
 
@@ -65,6 +69,11 @@ async function openPage({ viewport = { width: 1280, height: 900 }, storage = nul
     }, storage);
   }
   await context.addInitScript(INIT);
+  if (ANALYTICS_ON) {
+    // The sandbox has no internet: answer the beacon and its report endpoint locally.
+    await context.route('https://static.cloudflareinsights.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+    await context.route('https://cloudflareinsights.com/**', (r) => r.fulfill({ status: 204, body: '' }));
+  }
   const page = await context.newPage();
   const problems = [];
   const origin = new URL(BASE).origin;
@@ -79,7 +88,8 @@ async function openPage({ viewport = { width: 1280, height: 900 }, storage = nul
   });
   page.on('request', (r) => {
     const u = r.url();
-    if (!u.startsWith(origin) && !u.startsWith('data:') && !u.startsWith('blob:')) problems.push(`external request: ${u}`);
+    const analyticsHost = ANALYTICS_ON && ANALYTICS_HOSTS.some((h) => u.startsWith(h));
+    if (!u.startsWith(origin) && !u.startsWith('data:') && !u.startsWith('blob:') && !analyticsHost) problems.push(`external request: ${u}`);
   });
   page.on('response', (r) => {
     if (r.status() >= 400 && !r.url().includes('missing-page')) problems.push(`HTTP ${r.status()}: ${r.url()}`);
@@ -144,6 +154,13 @@ test('landing page: content, SEO tags, sample image and CTA', async () => {
   assert.ok(text.includes('haydensbizz89@gmail.com'), 'support email is visible as text');
   assert.ok(!/testimonial|customers love|5 stars|trusted by/i.test(text), 'no unbacked social proof');
   assert.deepEqual(await cspViolations(page), []);
+  if (ANALYTICS_ON) {
+    const beacon = page.locator('script[src="https://static.cloudflareinsights.com/beacon.min.js"]');
+    await beacon.waitFor({ state: 'attached' });
+    assert.deepEqual(JSON.parse(await beacon.getAttribute('data-cf-beacon')), { token: config.analytics.token });
+  } else {
+    assert.equal(await page.locator('script[src*="cloudflareinsights"]').count(), 0, 'no analytics script while analytics is off');
+  }
   await page.screenshot({ path: join(SHOTS, 'landing-desktop.png'), fullPage: true });
   assert.deepEqual(problems, []);
   await context.close();

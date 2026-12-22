@@ -91,7 +91,7 @@ Supported: `{ provider: 'goatcounter', code: 'yourcode' }` or `{ provider: 'clou
 - GoatCounter: add `https://gc.zgo.at` to `script-src`, and `https://yourcode.goatcounter.com` to `connect-src` and `img-src`.
 - Cloudflare Web Analytics: add `https://static.cloudflareinsights.com` to `script-src` and `https://cloudflareinsights.com` to `connect-src`. (On Cloudflare Pages you can instead turn on Web Analytics in the dashboard, which injects the script; the CSP still needs those hosts.)
 
-Then update the Analytics section of `privacy.html` to name the provider. Analytics never receive donor data; the app has no code path that sends it.
+Then update the Analytics section of `privacy.html` to name the provider. For Cloudflare, `tools/set-analytics.sh <token>` (in the project root) does all of this, runs the tests and deploys; `--dry-run` tests it on a temp copy. `thanks.html` never loads analytics, because its URL can carry a license key or checkout session id, so its CSP stays strict. Analytics never receive donor data; the app has no code path that sends it.
 
 ## Payments and unlocking
 

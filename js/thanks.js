@@ -7,7 +7,6 @@
 
 import { config } from './config.js';
 import { isValidUnlockCode, saveLicense, readLicense } from './license.js';
-import { initAnalytics } from './analytics.js';
 
 const params = new URLSearchParams(location.search);
 const fromUrl = (params.get('session_id') || params.get('license_key') || '').trim();
@@ -98,4 +97,4 @@ document.querySelectorAll('[data-support-email]').forEach((n) => {
   });
 });
 
-initAnalytics();
+// No analytics on this page: its URL can carry a license key or checkout session id.

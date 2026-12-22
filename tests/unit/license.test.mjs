@@ -90,5 +90,11 @@ test('config: free limit is 10, checkout URL matches its provider (or both are e
   };
   assert.match(config.checkoutUrl, patterns[config.checkoutProvider],
     'checkoutUrl must be empty with no provider, or a product link for the chosen provider');
-  assert.equal(config.analytics.provider, null);
+  const a = config.analytics;
+  assert.ok(
+    a.provider === null ||
+      (a.provider === 'cloudflare' && /^[a-f0-9]{32}$/.test(a.token || '')) ||
+      (a.provider === 'goatcounter' && /^[a-z0-9-]+$/.test(a.code || '')),
+    'analytics must be off, or a valid Cloudflare token / GoatCounter code',
+  );
 });
