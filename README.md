@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript (ES modules). No framework, no build step, no run
 ```
 index.html        Landing page (SEO tags, JSON-LD, sample statement image)
 app.html          The tool: 1 Organization, 2 Import gifts, 3 Review and print
+log.html          Gift log (Thankyear Monthly): enter gifts, donors, monthly report, receipts, statements, backup/import
 thanks.html       Post-purchase unlock page (Stripe ?session_id= or Gumroad license key)
 privacy.html      Privacy policy (draft, founder to review)
 terms.html        Terms of use (draft, founder to review)
@@ -22,6 +23,7 @@ _headers          Security headers for Cloudflare Pages / Netlify
 .nojekyll         Tells GitHub Pages to serve files as-is
 css/site.css      Shared design tokens, header/footer, marketing pages
 css/app.css       App UI
+css/log.css       Gift log page (tabs, forms, report tables)
 css/statement.css The statement letter (screen preview and print)
 js/config.js      Settings you edit (checkout, price, support email, analytics)
 js/csv.js         RFC 4180 CSV parser/writer (quotes, embedded newlines, BOM, , ; tab |)
@@ -37,6 +39,9 @@ js/storage.js     localStorage wrapper that never throws
 js/format.js      Money/date formatting
 js/sample-data.js Fictional sample: 14 donors, 43 rows ("Sampleton, OH", example.com emails)
 js/app.js         UI wiring for app.html
+js/giftlog.js     Gift log data: donors, gifts, reports, statement CSV, import, backup (localStorage)
+js/receipt.js     Builds one gift receipt and the monthly report page as DOM
+js/log.js         UI wiring for log.html
 js/site.js        Marketing pages: checkout/support links, footer year, analytics
 js/thanks.js      thanks.html logic
 js/analytics.js   Optional cookieless analytics loader (off by default)
@@ -80,6 +85,8 @@ To regenerate the images (favicons, `img/sample-statement.png`, `og-image.png`):
 | `checkoutProvider` | `'gumroad'`, `'stripe'` or `''` (not chosen yet). Informational; both unlock flows always work. |
 | `checkoutUrl` | Gumroad product URL or Stripe Payment Link. Empty = the app shows "Checkout opens soon" (plus the support email line) instead of a buy button. |
 | `priceLabel` | Shown on buttons and in the upgrade panel (`$29`). The landing page and terms also mention $29 in their text. |
+| `monthlyCheckoutUrl` | Gumroad membership URL for Thankyear Monthly. Empty = the landing page and gift log show "Checkout opens soon". Set with `tools/set-checkout.sh --monthly <URL>`. The membership's post-purchase content must link to `thanks.html?plan=monthly`. |
+| `monthlyPriceLabel`, `yearlyPriceLabel` | `$15 a month`, `$150 a year`. The terms describe the subscription without naming a price. |
 | `supportEmail` | Support and refund address (currently `haydensbizz89@gmail.com`). Empty hides every email line. **The address is also written as plain text in the HTML pages** (footers, privacy, terms, thanks, app) so it shows without JavaScript and in viewers where `mailto:` links fail. If it changes, search and replace it in all `*.html` files too. |
 | `freeDonorLimit` | Free version limit per print/export (10). |
 | `analytics` | `{ provider: null }` = off. See below. |
@@ -95,7 +102,7 @@ Then update the Analytics section of `privacy.html` to name the provider. For Cl
 
 ## Payments and unlocking
 
-Both providers use the same honor-system unlock. The unlock is stored in the browser's localStorage under `thankyear.license` as `{ unlocked: true, code, provider: 'stripe' | 'gumroad', at }`. The buyer can type the same code into "Already purchased? Enter your unlock code" in the app on any other computer.
+Both providers use the same honor-system unlock. The unlock is stored in the browser's localStorage under `thankyear.license` as `{ unlocked: true, code, provider: 'stripe' | 'gumroad', plan: 'yearend' | 'monthly', at }`. `thanks.html?plan=monthly` saves the Monthly plan; a later year-end unlock never downgrades it. The buyer can type the same code into "Already purchased? Enter your unlock code" in the app on any other computer.
 
 ### Gumroad (planned primary)
 

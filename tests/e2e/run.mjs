@@ -113,7 +113,7 @@ const countPdfPages = (pdf) => (pdf.toString('latin1').match(/\/Type\s*\/Page(?!
 
 // ---------- Pages load cleanly ----------
 
-const PAGES = ['', 'index.html', 'app.html', 'thanks.html', 'privacy.html', 'terms.html', 'guides/', 'missing-page', 'guides/missing-page'];
+const PAGES = ['', 'index.html', 'app.html', 'log.html', 'thanks.html', 'privacy.html', 'terms.html', 'guides/', 'missing-page', 'guides/missing-page'];
 
 test('every page loads with no console errors, no CSP violations and no external requests', async () => {
   const { context, page, problems } = await openPage();
@@ -691,6 +691,223 @@ test('print: a weekly giver (52 gifts) continues onto more pages; the next donor
   assert.equal(await page.locator('#print-root .statement').first().locator('tfoot').evaluate((e) => getComputedStyle(e).display), 'table-row-group');
   const pdf = await page.pdf({ preferCSSPageSize: true }); // fires afterprint, which empties #print-root
   assert.equal(countPdfPages(pdf), expected, 'each statement starts on a new page, no blank pages');
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+// ---------- Thankyear Monthly: gift log ----------
+
+const ORG = JSON.stringify({ orgName: 'Grace Example Church', street: '1 Church Street', city: 'Sampleton', state: 'OH', zip: '00101', taxYear: 2026 });
+const MONTHLY_KEY = 'QWER1234-ASDF5678-ZXCV9012-TYUI3456';
+
+async function addLogGift(page, { date = '2026-12-06', donor, amount, fund, method, check }) {
+  await page.fill('#g-date', date);
+  await page.fill('#g-donor', donor);
+  await page.fill('#g-amount', amount);
+  if (fund) await page.fill('#g-fund', fund);
+  if (method) await page.selectOption('#g-method', method);
+  if (check) await page.fill('#g-check', check);
+  await page.click('#gift-submit');
+}
+
+test('gift log: enter gifts, new donors, deposit total, validation, saved across reloads', async () => {
+  const { context, page, problems } = await openPage({ storage: { 'thankyear.settings': ORG } });
+  await page.goto(BASE + 'log.html');
+  await page.waitForSelector('html[data-ready="true"]');
+  await addLogGift(page, { donor: 'Margaret Ellison', amount: '100', check: '2041' });
+  await addLogGift(page, { donor: 'Thomas Okonkwo', amount: '1,200', fund: 'Building Fund', method: 'Online' });
+  await addLogGift(page, { donor: 'margaret ellison', amount: '25.50', fund: 'General Fund', method: 'Cash' });
+  assert.equal(await page.locator('#recent-table tbody tr').count(), 3);
+  assert.match(await page.textContent('#today-total'), /Dec 6, 2026: 3 totaling \$1,325\.50/);
+  assert.match(await page.textContent('#plan-line'), /up to 10 donors \(2 used\)/, 'a differently-cased name matched the existing donor');
+  assert.equal(await page.locator('#recent-table .flag-large').count(), 1, 'the $1,200 gift is flagged $250+');
+  await addLogGift(page, { donor: 'Ruth Delacroix', amount: 'abc' });
+  assert.match(await page.textContent('#gift-msg'), /Enter the gift amount/);
+  assert.match(await page.textContent('#plan-line'), /\(2 used\)/, 'a failed gift does not add the donor');
+  await page.fill('#g-donor', '<img src=x onerror=alert(1)>');
+  await page.fill('#g-amount', '5');
+  await page.click('#gift-submit');
+  assert.equal(await page.locator('#recent-table img').count(), 0, 'names render as text');
+  await page.reload();
+  await page.waitForSelector('html[data-ready="true"]');
+  assert.equal(await page.locator('#recent-table tbody tr').count(), 4, 'saved in this browser');
+  assert.equal(await page.isVisible('#backup-alert'), true, 'backup reminder shows when no backup has been saved');
+  assert.equal(await page.isVisible('#org-alert'), false);
+  await page.screenshot({ path: join(SHOTS, 'log-enter.png'), fullPage: true });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(await cspViolations(page), []);
+  await context.close();
+});
+
+test('gift log: the free version holds 10 donors, then shows Thankyear Monthly; a Monthly unlock removes the limit', async () => {
+  const { context, page, problems } = await openPage({ storage: { 'thankyear.settings': ORG } });
+  await page.goto(BASE + 'log.html');
+  await page.waitForSelector('html[data-ready="true"]');
+  for (let i = 1; i <= 10; i++) await addLogGift(page, { donor: `Donor ${i}`, amount: '10' });
+  assert.match(await page.textContent('#plan-line'), /\(10 used\)/);
+  await addLogGift(page, { donor: 'Donor 11', amount: '10' });
+  assert.match(await page.textContent('#gift-msg'), /holds 10 donors/);
+  assert.equal(await page.isVisible('#monthly-panel'), true);
+  if (config.monthlyCheckoutUrl) assert.equal(await page.getAttribute('.monthly-checkout-link', 'href'), config.monthlyCheckoutUrl);
+  else assert.equal(await page.isVisible('.monthly-checkout-soon'), true, 'no membership link yet: "Checkout opens soon"');
+  assert.match(await page.textContent('#monthly-panel'), /\$15 a month.*\$150 a year/s);
+  await addLogGift(page, { donor: 'Donor 3', amount: '20' });
+  assert.equal(await page.textContent('#gift-msg'), '', 'existing donors can still get gifts');
+  await page.click('#unlock-box summary');
+  await page.fill('#unlock-input', MONTHLY_KEY);
+  await page.click('#unlock-form button[type="submit"]');
+  assert.match(await page.textContent('#plan-line'), /Thankyear Monthly: unlimited donors/);
+  await addLogGift(page, { donor: 'Donor 11', amount: '10' });
+  assert.equal(await page.textContent('#gift-msg'), '');
+  assert.match(await page.textContent('#plan-line'), /11 donors/);
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test('gift log: monthly report and receipts print with the IRS wording; free footer until unlocked', async () => {
+  const { context, page, problems } = await openPage({ storage: { 'thankyear.settings': ORG } });
+  await page.goto(BASE + 'log.html');
+  await page.waitForSelector('html[data-ready="true"]');
+  await addLogGift(page, { donor: 'Margaret Ellison', amount: '100' });
+  await addLogGift(page, { donor: 'Thomas Okonkwo', amount: '1200', fund: 'Building Fund' });
+  await addLogGift(page, { date: '2026-11-29', donor: 'Thomas Okonkwo', amount: '300' });
+  await page.click('#tabbtn-report');
+  await page.fill('#report-month', '2026-12');
+  assert.match(await page.textContent('#report-cards'), /\$1,300\.00.*Total given.*2.*Gifts.*2.*Donors.*1.*Gifts of \$250\+/s);
+  await page.click('#report-print');
+  assert.deepEqual(await page.evaluate(() => window.__prints), [1]);
+  const report = await page.textContent('#print-root');
+  assert.match(report, /Giving report, December 2026/);
+  assert.match(report, /Building Fund.*\$1,200\.00/s);
+  assert.match(report, /Grace Example Church/);
+  await page.click('#tabbtn-receipts');
+  await page.fill('#receipt-month', '2026-12');
+  assert.equal(await page.locator('#receipt-table tbody tr').count(), 1, 'only the $250+ gift by default');
+  await page.uncheck('#receipt-large');
+  assert.equal(await page.locator('#receipt-table tbody tr').count(), 2);
+  await page.check('#receipt-large');
+  await page.locator('#receipt-table tbody button').first().click();
+  const receipt = await page.textContent('#print-root');
+  assert.match(receipt, /Gift Receipt/);
+  assert.match(receipt, /Dear Thomas,/);
+  assert.match(receipt, /\$1,200\.00/);
+  assert.match(receipt, /No goods or services were provided in exchange for these contributions other than intangible religious benefits\./);
+  assert.match(receipt, /Prepared with Thankyear \(free version\)/);
+  await page.emulateMedia({ media: 'print' });
+  await page.screenshot({ path: join(SHOTS, 'log-receipt-print.png'), fullPage: true });
+  await page.emulateMedia({ media: 'screen' });
+  await page.evaluate((k) => localStorage.setItem('thankyear.license', JSON.stringify({ unlocked: true, code: k, plan: 'monthly' })), MONTHLY_KEY);
+  await page.locator('#receipt-table tbody button').first().click();
+  assert.doesNotMatch(await page.textContent('#print-root'), /free version/, 'no free footer once unlocked');
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test('gift log: statements open in the statement maker with the log\u2019s donors and totals', async () => {
+  const { context, page, problems } = await openPage({ storage: { 'thankyear.settings': ORG } });
+  await page.goto(BASE + 'log.html');
+  await page.waitForSelector('html[data-ready="true"]');
+  await addLogGift(page, { donor: 'Margaret Ellison', amount: '100' });
+  await addLogGift(page, { donor: 'Thomas Okonkwo', amount: '1200' });
+  await addLogGift(page, { date: '2026-01-04', donor: 'Margaret Ellison', amount: '50' });
+  await addLogGift(page, { date: '2025-12-28', donor: 'Margaret Ellison', amount: '999' });
+  await page.click('#tabbtn-statements');
+  await page.selectOption('#stmt-year', '2026');
+  assert.match(await page.textContent('#stmt-help'), /3 gifts from 2 donors in 2026, totaling \$1,350\.00/);
+  await page.click('#stmt-open');
+  await page.waitForSelector('#step-3:not([hidden])');
+  assert.equal(await page.textContent('#sum-total'), '$1,350.00', 'the 2025 gift is left out');
+  assert.equal(await page.locator('#donor-list .donor-item').count(), 2);
+  assert.match(await page.textContent('#preview-scale'), /2026 Contribution Statement/);
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test('gift log: backup saves and restores; a giving export imports once, repeats skipped', async () => {
+  const { context, page, problems } = await openPage({ storage: { 'thankyear.settings': ORG } });
+  await page.goto(BASE + 'log.html');
+  await page.waitForSelector('html[data-ready="true"]');
+  await addLogGift(page, { donor: 'Margaret Ellison', amount: '100', check: '2041' });
+  await addLogGift(page, { donor: 'Thomas Okonkwo', amount: '1200' });
+  await page.click('#tabbtn-backup');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.click('#backup-save')]);
+  assert.match(download.suggestedFilename(), /^thankyear-gift-log-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  const backup = await readFile(await download.path(), 'utf8');
+  assert.equal(JSON.parse(backup).gifts.length, 2);
+  assert.match(await page.textContent('#last-backup'), /Last backup saved/);
+  assert.equal(await page.isVisible('#backup-alert'), false);
+  await page.evaluate(() => localStorage.removeItem('thankyear.giftlog'));
+  await page.reload();
+  await page.waitForSelector('html[data-ready="true"]');
+  await page.click('#tabbtn-backup');
+  await page.setInputFiles('#restore-input', { name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
+  await page.waitForFunction(() => /Restored/.test(document.getElementById('restore-msg').textContent));
+  assert.match(await page.textContent('#restore-msg'), /Restored 2 donors and 2 gifts/);
+  const csv = 'Name,Date,Amount,Fund,Check #\nMargaret Ellison,12/06/2026,100.00,General Fund,2041\nPriya Raman,12/13/2026,30.00,General Fund,\n';
+  await page.setInputFiles('#import-input', { name: 'giving.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+  await page.waitForSelector('#import-preview:not([hidden])');
+  assert.match(await page.textContent('#import-preview-text'), /1 new gift totaling \$30\.00; 1 new donor; 1 gift already in the log/);
+  await page.click('#import-confirm');
+  assert.match(await page.textContent('#import-msg'), /Added 1 gift and 1 new donor/);
+  await page.setInputFiles('#import-input', { name: 'giving.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+  await page.waitForFunction(() => /No new gifts/.test(document.getElementById('import-msg').textContent));
+  await page.setInputFiles('#import-input', { name: 'pc.csv', mimeType: 'text/csv', buffer: await readFile(join(ROOT, 'tests', 'fixtures', 'planning-center-giving.csv')) });
+  await page.waitForSelector('#import-preview:not([hidden])');
+  await page.setInputFiles('#restore-input', { name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"kind":"nope"}') });
+  await page.waitForFunction(() => /not a Thankyear gift log backup/.test(document.getElementById('restore-msg').textContent));
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test('thanks.html?plan=monthly&license_key=... unlocks Thankyear Monthly', async () => {
+  const { context, page, problems } = await openPage();
+  await page.goto(BASE + `thanks.html?plan=monthly&license_key=${MONTHLY_KEY}`);
+  await page.waitForSelector('#thanks-ok:not([hidden])');
+  assert.equal(await page.textContent('#plan-name'), 'Thankyear Monthly');
+  assert.equal(await page.isVisible('#monthly-ok'), true);
+  assert.equal(new URL(page.url()).search, '', 'the key is removed from the address bar');
+  const lic = await page.evaluate(() => JSON.parse(localStorage.getItem('thankyear.license')));
+  assert.equal(lic.plan, 'monthly');
+  await page.goto(BASE + 'log.html');
+  assert.match(await page.textContent('#plan-line'), /Thankyear Monthly: unlimited donors/);
+  await page.goto(BASE + `thanks.html?license_key=${MONTHLY_KEY}`);
+  assert.equal(await page.textContent('#plan-name'), 'Thankyear Monthly', 'a later year-end link does not downgrade Monthly');
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test('landing page: pricing shows Thankyear Monthly at $15 a month or $150 a year', async () => {
+  const { context, page, problems } = await openPage();
+  await page.goto(BASE);
+  const card = page.locator('#monthly');
+  assert.match(await card.textContent(), /Thankyear Monthly/);
+  assert.match(await card.textContent(), /\$15\s+a month, or \$150 a year/);
+  const buy = card.locator('[data-monthly-checkout]');
+  if (config.monthlyCheckoutUrl) {
+    assert.equal(await buy.getAttribute('href'), config.monthlyCheckoutUrl);
+    assert.equal(await buy.textContent(), 'Start Thankyear Monthly');
+  } else {
+    assert.equal(await buy.getAttribute('href'), 'log.html');
+    assert.match(await buy.textContent(), /Checkout opens soon/);
+  }
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test('gift log on a phone: no horizontal overflow on any tab; 44px tabs', async () => {
+  const { context, page, problems } = await openPage({ viewport: { width: 375, height: 812 }, storage: { 'thankyear.settings': ORG } });
+  await page.goto(BASE + 'log.html');
+  await page.waitForSelector('html[data-ready="true"]');
+  await addLogGift(page, { donor: 'Margaret Ellison With A Long Name', amount: '1100', fund: 'Building and Grounds Fund' });
+  for (const t of ['enter', 'donors', 'report', 'receipts', 'statements', 'backup']) {
+    await page.click('#tabbtn-' + t);
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    assert.ok(sw <= cw, `${t}: scrollWidth ${sw} > clientWidth ${cw}`);
+    const h = await page.locator('#tabbtn-' + t).evaluate((e) => e.getBoundingClientRect().height);
+    assert.ok(h >= 44, `tab ${t} is ${h}px tall`);
+  }
+  await page.click('#tabbtn-enter');
+  await page.screenshot({ path: join(SHOTS, 'log-mobile.png'), fullPage: true });
   assert.deepEqual(problems, []);
   await context.close();
 });

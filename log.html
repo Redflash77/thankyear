@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Gift log: record gifts every week · Thankyear Monthly</title>
+  <meta name="description" content="Record each week's gifts, print receipts for gifts of $250 or more, run a monthly giving report and make statements any time. Saved in your browser; donor data never leaves your computer.">
+  <link rel="canonical" href="https://redflash77.github.io/thankyear/log.html">
+  <meta name="theme-color" content="#7a1f3d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/statement.css">
+  <link rel="stylesheet" href="css/log.css">
+  <script type="module" src="js/log.js"></script>
+</head>
+<body class="app-page log-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-optional" href="app.html">Statements</a>
+        <a class="nav-optional" href="index.html#pricing">Pricing</a>
+        <a href="index.html#faq">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="container">
+      <div class="app-intro">
+        <h1>Gift log</h1>
+        <p class="privacy-note">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 1.8 3.5 4.3v5.2c0 4.1 2.8 7.4 6.5 8.7 3.7-1.3 6.5-4.6 6.5-8.7V4.3L10 1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m6.9 10 2.2 2.2 4-4.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Saved in this browser on this computer only. Nothing is uploaded, so save a backup file once a month.</span>
+        </p>
+      </div>
+
+      <p class="plan-line" id="plan-line" role="status"></p>
+
+      <div class="alert alert-warn" id="backup-alert" hidden>
+        <span id="backup-alert-text">You haven&rsquo;t saved a backup of your gift log in the last 30 days.</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="backup-alert-save">Save backup now</button>
+      </div>
+      <div class="alert" id="org-alert" hidden>
+        <span>Receipts and reports print your organization&rsquo;s name and address. Add them on the first step of the <a href="app.html">statement maker</a>; they are shared with this page.</span>
+      </div>
+      <p class="alert alert-error" id="storage-alert" role="alert" hidden>This browser would not save the gift log (storage is full or turned off, for example in a private window). Save a backup file now so nothing is lost.</p>
+
+      <div class="log-tabs" role="tablist" aria-label="Gift log sections">
+        <button type="button" role="tab" id="tabbtn-enter" aria-controls="tab-enter" aria-selected="true">Enter gifts</button>
+        <button type="button" role="tab" id="tabbtn-donors" aria-controls="tab-donors" aria-selected="false" tabindex="-1">Donors</button>
+        <button type="button" role="tab" id="tabbtn-report" aria-controls="tab-report" aria-selected="false" tabindex="-1">Monthly report</button>
+        <button type="button" role="tab" id="tabbtn-receipts" aria-controls="tab-receipts" aria-selected="false" tabindex="-1">Receipts</button>
+        <button type="button" role="tab" id="tabbtn-statements" aria-controls="tab-statements" aria-selected="false" tabindex="-1">Statements</button>
+        <button type="button" role="tab" id="tabbtn-backup" aria-controls="tab-backup" aria-selected="false" tabindex="-1">Backup and import</button>
+      </div>
+
+      <!-- ENTER GIFTS -->
+      <section id="tab-enter" class="panel log-panel" role="tabpanel" aria-labelledby="tabbtn-enter">
+        <h2>Enter gifts</h2>
+        <p class="hint">Type in each gift from this week&rsquo;s offering. Start typing a name to pick a donor; a new name adds a new donor.</p>
+        <form id="gift-form" class="gift-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="g-date">Date received</label>
+              <input id="g-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="g-donor">Donor</label>
+              <input id="g-donor" type="text" list="donor-names" autocomplete="off" spellcheck="false" placeholder="e.g. Margaret Ellison" aria-describedby="g-donor-help" maxlength="120">
+              <datalist id="donor-names"></datalist>
+              <p id="g-donor-help" class="help"></p>
+            </div>
+            <div class="field">
+              <label for="g-amount">Amount</label>
+              <input id="g-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50.00" maxlength="20">
+            </div>
+            <div class="field">
+              <label for="g-fund">Fund</label>
+              <input id="g-fund" type="text" list="fund-names" autocomplete="off" value="General Fund" maxlength="60">
+              <datalist id="fund-names"></datalist>
+            </div>
+            <div class="field">
+              <label for="g-method">Payment method</label>
+              <select id="g-method">
+                <option>Check</option>
+                <option>Cash</option>
+                <option>Online</option>
+                <option>Card</option>
+                <option>ACH</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="g-check">Check # <span class="optional">(optional)</span></label>
+              <input id="g-check" type="text" autocomplete="off" maxlength="30">
+            </div>
+          </div>
+          <details class="more-fields">
+            <summary>More: memo, or goods and services the donor received</summary>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="g-memo">Memo <span class="optional">(not printed)</span></label>
+                <input id="g-memo" type="text" autocomplete="off" maxlength="200">
+              </div>
+              <div class="field">
+                <label for="g-goods">Value of goods or services <span class="optional">(if any)</span></label>
+                <input id="g-goods" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40.00" maxlength="20">
+              </div>
+              <div class="field">
+                <label for="g-desc">What they received</label>
+                <input id="g-desc" type="text" autocomplete="off" placeholder="e.g. two dinner tickets" maxlength="200">
+              </div>
+            </div>
+          </details>
+          <p id="gift-msg" class="field-error" role="alert"></p>
+          <div class="cta-row">
+            <button type="submit" class="btn btn-primary" id="gift-submit">Add gift</button>
+            <button type="button" class="btn btn-quiet" id="gift-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="recent-head">
+          <h3>Recently entered</h3>
+          <p class="help" id="today-total" role="status"></p>
+        </div>
+        <p class="help" id="recent-empty">No gifts yet. Add the first one above.</p>
+        <div class="table-wrap" id="recent-wrap" hidden>
+          <table class="data-table" id="recent-table">
+            <caption class="visually-hidden">Recently entered gifts</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Donor</th><th scope="col">Fund</th><th scope="col">Method</th><th scope="col" class="num">Amount</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DONORS -->
+      <section id="tab-donors" class="panel log-panel" role="tabpanel" aria-labelledby="tabbtn-donors" hidden>
+        <h2>Donors</h2>
+        <p class="hint">Addresses print on receipts and statements. The salutation is the name after &ldquo;Dear&rdquo;; leave it blank to use the first name.</p>
+        <form id="donor-form" class="donor-form panel-inset" novalidate hidden>
+          <h3 id="donor-form-title" tabindex="-1">Edit donor</h3>
+          <div class="form-grid">
+            <div class="field span-2"><label for="d-name">Name</label><input id="d-name" type="text" autocomplete="off" maxlength="120"></div>
+            <div class="field"><label for="d-firstName">Salutation <span class="optional">(optional)</span></label><input id="d-firstName" type="text" autocomplete="off" placeholder="e.g. Daniel and Rosa" maxlength="60"></div>
+            <div class="field"><label for="d-envelope">Envelope or donor # <span class="optional">(optional)</span></label><input id="d-envelope" type="text" autocomplete="off" maxlength="30"></div>
+            <div class="field span-2"><label for="d-email">Email <span class="optional">(optional)</span></label><input id="d-email" type="email" autocomplete="off" maxlength="120"></div>
+            <div class="field span-2"><label for="d-address1">Street address</label><input id="d-address1" type="text" autocomplete="off" maxlength="120"></div>
+            <div class="field span-2"><label for="d-address2">Address line 2 <span class="optional">(optional)</span></label><input id="d-address2" type="text" autocomplete="off" maxlength="120"></div>
+            <div class="field"><label for="d-city">City</label><input id="d-city" type="text" autocomplete="off" maxlength="60"></div>
+            <div class="field-row">
+              <div class="field"><label for="d-state">State</label><input id="d-state" type="text" autocomplete="off" maxlength="30"></div>
+              <div class="field"><label for="d-zip">ZIP</label><input id="d-zip" type="text" autocomplete="off" inputmode="numeric" maxlength="20"></div>
+            </div>
+          </div>
+          <p id="donor-msg" class="field-error" role="alert"></p>
+          <div class="cta-row">
+            <button type="submit" class="btn btn-primary">Save donor</button>
+            <button type="button" class="btn btn-quiet" id="donor-cancel">Cancel</button>
+            <button type="button" class="btn btn-quiet danger" id="donor-delete" hidden>Delete donor and their gifts</button>
+          </div>
+        </form>
+        <div class="list-tools">
+          <label for="donor-filter" class="visually-hidden">Search donors</label>
+          <input id="donor-filter" type="search" placeholder="Search donors" autocomplete="off">
+          <button type="button" class="btn btn-secondary btn-sm" id="donor-add">Add donor</button>
+        </div>
+        <p class="help" id="donors-empty">No donors yet. They are added as you enter gifts, or with &ldquo;Add donor&rdquo;.</p>
+        <div class="table-wrap" id="donors-wrap" hidden>
+          <table class="data-table" id="donor-table">
+            <caption class="visually-hidden">Donors</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Address</th><th scope="col" class="num">Gifts this year</th><th scope="col" class="num">Total this year</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MONTHLY REPORT -->
+      <section id="tab-report" class="panel log-panel" role="tabpanel" aria-labelledby="tabbtn-report" hidden>
+        <h2>Monthly report</h2>
+        <p class="hint">Totals by fund, payment method and donor, for your board or finance meeting.</p>
+        <div class="inline-field report-pick">
+          <label for="report-month">Month</label>
+          <input id="report-month" type="month">
+          <button type="button" class="btn btn-secondary" id="report-print">Print report</button>
+        </div>
+        <div class="summary-cards" id="report-cards"></div>
+        <div class="report-tables" id="report-tables"></div>
+      </section>
+
+      <!-- RECEIPTS -->
+      <section id="tab-receipts" class="panel log-panel" role="tabpanel" aria-labelledby="tabbtn-receipts" hidden>
+        <h2>Gift receipts</h2>
+        <p class="hint">A donor needs a written acknowledgment for any single gift of $250 or more to claim it on their taxes (IRS Publication 1771). Print a receipt for those gifts here, or for any gift.</p>
+        <div class="inline-field report-pick">
+          <label for="receipt-month">Month</label>
+          <input id="receipt-month" type="month">
+          <label class="check-line"><input type="checkbox" id="receipt-large" checked> Only gifts of $250 or more</label>
+        </div>
+        <p class="help" id="receipts-empty"></p>
+        <div class="table-wrap" id="receipts-wrap" hidden>
+          <table class="data-table" id="receipt-table">
+            <caption class="visually-hidden">Gifts that can get a receipt</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Donor</th><th scope="col">Fund</th><th scope="col" class="num">Amount</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="cta-row"><button type="button" class="btn btn-secondary" id="receipt-print-all" hidden>Print all receipts shown</button></div>
+      </section>
+
+      <!-- STATEMENTS -->
+      <section id="tab-statements" class="panel log-panel" role="tabpanel" aria-labelledby="tabbtn-statements" hidden>
+        <h2>Statements</h2>
+        <p class="hint">Make contribution statements from the gift log: year to date whenever a donor asks, or the full year in January. They open in the statement maker, ready to review and print.</p>
+        <div class="inline-field report-pick">
+          <label for="stmt-year">Year</label>
+          <select id="stmt-year"></select>
+          <a class="btn btn-primary" id="stmt-open" href="app.html#log">Make statements</a>
+        </div>
+        <p class="help" id="stmt-help"></p>
+      </section>
+
+      <!-- BACKUP AND IMPORT -->
+      <section id="tab-backup" class="panel log-panel" role="tabpanel" aria-labelledby="tabbtn-backup" hidden>
+        <h2>Backup</h2>
+        <p class="hint">The gift log lives in this browser on this computer. If the browser&rsquo;s data is cleared or the computer breaks, it is gone. Save a backup file once a month and keep it somewhere safe, like a USB drive or your church&rsquo;s shared folder. A backup also moves the log to another computer.</p>
+        <p class="help" id="last-backup" role="status"></p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" id="backup-save">Save backup file</button>
+          <input type="file" id="restore-input" class="visually-hidden file-input" accept=".json,application/json" aria-labelledby="restore-label">
+          <label for="restore-input" id="restore-label" class="btn btn-secondary file-btn">Restore from a backup</label>
+        </div>
+        <p class="help" id="restore-msg" role="status"></p>
+
+        <h2 class="section-gap">Import online giving</h2>
+        <p class="hint">Add gifts from a giving export: PayPal, Planning Center, Tithe.ly, a bank download or your own spreadsheet (CSV or Excel .xlsx). Gifts already in the log (same donor, date, amount and check number) are skipped.</p>
+        <div class="cta-row">
+          <input type="file" id="import-input" class="visually-hidden file-input" accept=".csv,.txt,.tsv,.xlsx,text/csv" aria-labelledby="import-label">
+          <label for="import-input" id="import-label" class="btn btn-secondary file-btn">Choose a file to import</label>
+        </div>
+        <div class="alert" id="import-preview" hidden>
+          <span id="import-preview-text"></span>
+          <button type="button" class="btn btn-primary btn-sm" id="import-confirm">Add these gifts</button>
+          <button type="button" class="btn btn-quiet btn-sm" id="import-cancel">Cancel</button>
+        </div>
+        <p class="help" id="import-msg" role="status"></p>
+      </section>
+
+      <!-- MONTHLY PLAN -->
+      <section id="monthly-panel" class="upgrade" tabindex="-1" aria-labelledby="monthly-title" hidden>
+        <h3 id="monthly-title">Keep more than <span data-free-limit>10</span> donors with Thankyear Monthly</h3>
+        <p>The free gift log holds up to <span data-free-limit>10</span> donors. <strong>Thankyear Monthly</strong> removes the limit, prints receipts and reports without the &ldquo;free version&rdquo; footer, and includes unlimited year-end statements: <span data-monthly-price>$15 a month</span> or <span data-yearly-price>$150 a year</span>. Cancel any time.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary monthly-checkout-link" href="#" hidden>Start Thankyear Monthly</a>
+          <span class="soon-pill monthly-checkout-soon" hidden>Checkout opens soon</span>
+        </div>
+        <p class="help support-line" data-support-email hidden>Want it before checkout opens? Email <a class="support-link" href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a>.</p>
+        <button type="button" class="btn btn-quiet btn-sm" id="monthly-close">Not now</button>
+      </section>
+
+      <details class="unlock-box" id="unlock-box">
+        <summary>Already subscribed to Thankyear Monthly? Enter your unlock code</summary>
+        <form id="unlock-form" class="unlock-form" novalidate>
+          <label for="unlock-input">Unlock code: the license key from your Thankyear Monthly receipt</label>
+          <div class="inline-field">
+            <input id="unlock-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="ABCD1234-EF567890-ABCD1234-EF567890">
+            <button type="submit" class="btn btn-secondary">Unlock</button>
+          </div>
+          <p id="unlock-msg" class="help" role="status"></p>
+        </form>
+      </details>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="img/mark.svg" alt="" width="34" height="34">Thankyear</a>
+          <p>Giving records and statements for churches and nonprofits. Not tax or legal advice.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="app.html">Statements</a></li>
+          <li><a href="guides/index.html">Guides</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-support-email>Questions, help or refunds: email <a href="mailto:haydensbizz89@gmail.com" data-email-text>haydensbizz89@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+</body>
+</html>

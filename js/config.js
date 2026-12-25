@@ -17,6 +17,14 @@ export const config = {
   // Shown on buttons and in the upgrade panel.
   priceLabel: '$29',
 
+  // Thankyear Monthly (the gift log): a Gumroad membership with monthly and yearly options.
+  // Leave monthlyCheckoutUrl '' until the membership exists: the site then says "Checkout opens soon".
+  // In the membership's post-purchase content, link to https://YOUR-DOMAIN/thanks.html?plan=monthly
+  // so the buyer's license key unlocks the Monthly plan.
+  monthlyCheckoutUrl: '',
+  monthlyPriceLabel: '$15 a month',
+  yearlyPriceLabel: '$150 a year',
+
   // Support / refund contact. Leave '' to hide every email line.
   supportEmail: 'haydensbizz89@gmail.com',
 

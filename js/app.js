@@ -1,6 +1,7 @@
 // Thankyear app: wires the three steps together.
 // Privacy: imported gift data lives only in this page's memory. Only organization settings,
-// the logo and the unlock are kept, in this browser's localStorage. No network requests.
+// the logo and the unlock are kept, in this browser's localStorage. Statements made from the
+// Thankyear Monthly gift log read it from the same browser storage (giftlog.js). No network requests.
 // Security: all file data is rendered with textContent (never innerHTML).
 
 import { config } from './config.js';
@@ -17,6 +18,7 @@ import { isUnlocked, saveLicense, isValidUnlockCode, applyFreeLimit, LICENSE_KEY
 import { buildSummaryCSV, buildMailMergeCSV } from './exports.js';
 import { SAMPLE_CSV, SAMPLE_FILENAME } from './sample-data.js';
 import { initAnalytics } from './analytics.js';
+import { loadLog, toStatementCSV } from './giftlog.js';
 
 const $ = (id) => document.getElementById(id);
 const LIMIT = Number.isFinite(config.freeDonorLimit) ? config.freeDonorLimit : 10;
@@ -1012,6 +1014,21 @@ function wire() {
   }
 }
 
+// Thankyear Monthly: statements straight from the gift log (log.html), which is kept in this browser.
+function loadFromGiftLog(year) {
+  const log = loadLog();
+  const gifts = log.gifts.filter((g) => g.date.startsWith(String(year) + '-'));
+  if (!gifts.length) {
+    goTo(2, { focus: false });
+    showImportError(`The gift log in this browser has no gifts in ${year}. Enter gifts on the Gift log page, or import a spreadsheet here.`);
+    return;
+  }
+  state.settings.taxYear = year;
+  $('set-taxYear').value = String(year);
+  persistSettings();
+  if (loadText(toStatementCSV(log, year), `Gift log, ${year}`, false)) goTo(state.settings.orgName ? 3 : 1, { focus: false });
+}
+
 function init() {
   document.querySelectorAll('[data-free-limit]').forEach((n) => {
     n.textContent = String(LIMIT);
@@ -1036,6 +1053,8 @@ function init() {
   if (location.hash === '#sample') {
     loadText(SAMPLE_CSV, SAMPLE_FILENAME, true);
     goTo(3, { focus: false });
+  } else if (/^#log(-\d{4})?$/.test(location.hash)) {
+    loadFromGiftLog(Number(location.hash.slice(5)) || state.settings.taxYear);
   }
   initAnalytics();
   document.documentElement.dataset.ready = 'true';

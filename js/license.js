@@ -40,11 +40,23 @@ export function isValidUnlockCode(code) {
   return detectProvider(code) != null;
 }
 
+/** Plans: 'yearend' (the $29 one-time unlock) and 'monthly' (Thankyear Monthly, which adds the gift log). */
+export const PLANS = ['yearend', 'monthly'];
+export function normalizePlan(plan) {
+  return plan === 'monthly' ? 'monthly' : 'yearend';
+}
+
 export function readLicense(store = getStore()) {
   const lic = loadJSON(LICENSE_KEY, null, store);
   if (!lic || typeof lic !== 'object' || lic.unlocked !== true || !isValidUnlockCode(lic.code)) return null;
   // Rebuild from known fields only: the provider comes from the code itself, never from stored text.
-  return { unlocked: true, code: normalizeUnlockCode(lic.code), provider: detectProvider(lic.code), at: typeof lic.at === 'string' ? lic.at.slice(0, 40) : '' };
+  // Unlocks saved before plans existed are year-end unlocks.
+  return { unlocked: true, code: normalizeUnlockCode(lic.code), provider: detectProvider(lic.code), plan: normalizePlan(lic.plan), at: typeof lic.at === 'string' ? lic.at.slice(0, 40) : '' };
+}
+
+/** True when this browser has a Thankyear Monthly unlock (honor system, like every unlock here). */
+export function isMonthly(store = getStore()) {
+  return readLicense(store)?.plan === 'monthly';
 }
 
 export function isUnlocked(store = getStore()) {
@@ -52,10 +64,12 @@ export function isUnlocked(store = getStore()) {
 }
 
 /** Store the unlock. Returns the saved license, or null if the code is invalid. */
-export function saveLicense(code, store = getStore(), now = new Date()) {
+export function saveLicense(code, store = getStore(), now = new Date(), plan = 'yearend') {
   const provider = detectProvider(code);
   if (!provider) return null;
-  const lic = { unlocked: true, code: normalizeUnlockCode(code), provider, at: now.toISOString() };
+  // A monthly unlock is never downgraded by entering a year-end code later in the same browser.
+  const keep = readLicense(store)?.plan === 'monthly' ? 'monthly' : normalizePlan(plan);
+  const lic = { unlocked: true, code: normalizeUnlockCode(code), provider, plan: keep, at: now.toISOString() };
   saveJSON(LICENSE_KEY, lic, store);
   return lic;
 }

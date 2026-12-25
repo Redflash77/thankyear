@@ -10,6 +10,9 @@ import { isValidUnlockCode, saveLicense, readLicense } from './license.js';
 
 const params = new URLSearchParams(location.search);
 const fromUrl = (params.get('session_id') || params.get('license_key') || '').trim();
+// Thankyear Monthly's Gumroad receipt links here with ?plan=monthly.
+const plan = params.get('plan') === 'monthly' ? 'monthly' : 'yearend';
+const PLAN_NAMES = { yearend: 'Thankyear Full', monthly: 'Thankyear Monthly' };
 
 const ok = document.getElementById('thanks-ok');
 const enter = document.getElementById('thanks-enter');
@@ -27,6 +30,8 @@ const PROVIDER_NAMES = { stripe: 'Stripe checkout', gumroad: 'Gumroad license ke
 function showUnlocked(lic) {
   codeEl.textContent = lic.code;
   providerEl.textContent = PROVIDER_NAMES[lic.provider] || 'purchase';
+  document.getElementById('plan-name').textContent = PLAN_NAMES[lic.plan] || PLAN_NAMES.yearend;
+  document.getElementById('monthly-ok').hidden = lic.plan !== 'monthly';
   ok.hidden = false;
   enter.hidden = true;
   bad.hidden = true;
@@ -41,8 +46,10 @@ function removeCodeFromAddressBar() {
   }
 }
 
+document.getElementById('enter-plan-name').textContent = PLAN_NAMES[plan];
+
 if (fromUrl && isValidUnlockCode(fromUrl)) {
-  showUnlocked(saveLicense(fromUrl));
+  showUnlocked(saveLicense(fromUrl, undefined, new Date(), plan));
   removeCodeFromAddressBar();
 } else {
   const existing = readLicense();
@@ -67,7 +74,7 @@ form?.addEventListener('submit', (e) => {
   input.removeAttribute('aria-invalid');
   msg.classList.remove('is-error');
   msg.textContent = '';
-  showUnlocked(saveLicense(value));
+  showUnlocked(saveLicense(value, undefined, new Date(), plan));
   document.getElementById('thanks-title')?.focus();
 });
 

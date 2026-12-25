@@ -32,13 +32,13 @@ test('invalid codes are rejected', () => {
   }
 });
 
-test('saveLicense stores {unlocked, code, provider, at}; invalid codes do not unlock', () => {
+test('saveLicense stores {unlocked, code, provider, plan, at}; invalid codes do not unlock', () => {
   const s = memStore();
   assert.equal(isUnlocked(s), false);
   assert.equal(saveLicense('not-a-code', s), null);
   assert.equal(isUnlocked(s), false);
   const lic = saveLicense('cs_test_abc12345', s, new Date('2026-12-20T12:00:00Z'));
-  assert.deepEqual(lic, { unlocked: true, code: 'cs_test_abc12345', provider: 'stripe', at: '2026-12-20T12:00:00.000Z' });
+  assert.deepEqual(lic, { unlocked: true, code: 'cs_test_abc12345', provider: 'stripe', plan: 'yearend', at: '2026-12-20T12:00:00.000Z' });
   assert.deepEqual(JSON.parse(s.getItem(LICENSE_KEY)), lic);
   assert.equal(isUnlocked(s), true);
   clearLicense(s);

@@ -19,6 +19,31 @@ function setupCheckoutLinks() {
   document.querySelectorAll('[data-price]').forEach((n) => {
     n.textContent = config.priceLabel;
   });
+  // Thankyear Monthly: a membership link once it exists; until then, the free gift log.
+  document.querySelectorAll('[data-monthly-checkout]').forEach((a) => {
+    if (config.monthlyCheckoutUrl) {
+      a.setAttribute('href', config.monthlyCheckoutUrl);
+      a.setAttribute('target', '_self');
+      a.textContent = 'Start Thankyear Monthly';
+    } else {
+      a.setAttribute('href', 'log.html');
+      a.textContent = 'Checkout opens soon \u2013 try it free';
+    }
+  });
+  const monthly = config.monthlyPriceLabel || '$15 a month';
+  const yearly = config.yearlyPriceLabel || '$150 a year';
+  document.querySelectorAll('[data-monthly-price]').forEach((n) => {
+    n.textContent = monthly;
+  });
+  document.querySelectorAll('[data-yearly-price]').forEach((n) => {
+    n.textContent = yearly;
+  });
+  document.querySelectorAll('[data-monthly-price-short]').forEach((n) => {
+    n.textContent = monthly.split(' ')[0];
+  });
+  document.querySelectorAll('[data-yearly-price-short]').forEach((n) => {
+    n.textContent = yearly.split(' ')[0];
+  });
 }
 
 function setupSupportEmail() {

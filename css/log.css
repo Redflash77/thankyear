@@ -1,0 +1,226 @@
+/* Thankyear Monthly: gift log page. Builds on site.css and app.css. */
+
+.plan-line {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.log-page .alert {
+  margin-bottom: 12px;
+}
+
+.log-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.log-tabs [role='tab'] {
+  min-height: 44px;
+  padding: 0.5em 1em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.log-tabs [role='tab']:hover {
+  border-color: var(--wine);
+}
+
+.log-tabs [role='tab'][aria-selected='true'] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.log-tabs [role='tab']:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 2px;
+}
+
+.log-panel h2 {
+  margin-top: 0;
+}
+
+.log-panel .section-gap {
+  margin-top: 32px;
+}
+
+.gift-form .form-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gift-form select {
+  width: 100%;
+}
+
+.more-fields {
+  margin: 12px 0 4px;
+}
+
+.more-fields summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--wine);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.more-fields .form-grid {
+  margin-top: 8px;
+}
+
+.gift-form .cta-row {
+  margin-top: 8px;
+}
+
+.recent-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 28px;
+}
+
+.recent-head h3 {
+  margin: 0;
+}
+
+.row-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.data-table td.row-actions {
+  max-width: none;
+}
+
+.row-actions .btn {
+  min-height: 36px;
+}
+
+.btn.danger {
+  color: #a4161a;
+}
+
+.data-table .flag {
+  margin-left: 8px;
+}
+
+.panel-inset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  background: #fcfafb;
+}
+
+.panel-inset h3 {
+  margin-top: 0;
+}
+
+.report-pick {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 4px 0 16px;
+}
+
+.report-pick label {
+  font-weight: 600;
+}
+
+.report-pick input[type='month'],
+.report-pick select {
+  flex: 0 1 220px;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+}
+
+.report-pick .check-line {
+  font-weight: 400;
+}
+
+.report-tables {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.report-tables .table-wrap:last-child {
+  grid-column: 1 / -1;
+}
+
+.report-table-caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 10px 12px 6px;
+}
+
+.btn.is-disabled {
+  opacity: 0.55;
+}
+
+#monthly-panel {
+  margin-bottom: 12px;
+}
+
+/* Printed monthly report */
+.statement.report-page .report-body {
+  margin-top: 0.3in;
+}
+
+.statement .report-table {
+  margin-bottom: 0.2in;
+}
+
+.statement .report-caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+.statement .report-range,
+.statement .report-note {
+  font-size: 10pt;
+}
+
+@media (max-width: 760px) {
+  .gift-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-tables {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log-tabs [role='tab'] {
+    font-size: 0.9rem;
+    padding: 0.45em 0.8em;
+  }
+
+  .row-actions .btn {
+    min-height: 44px;
+  }
+}
+.data-table th.num {
+  text-align: right;
+}
+
+/* Keeps screen-reader-only labels inside wide tables from widening the page on phones. */
+.log-page .table-wrap {
+  position: relative;
+}

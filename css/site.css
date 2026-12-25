@@ -625,6 +625,11 @@ a:hover {
   flex-direction: column;
 }
 
+.pricing.pricing-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+}
+
 .price-card.featured {
   border: 2px solid var(--wine);
   box-shadow: var(--shadow);
@@ -823,7 +828,8 @@ a:hover {
   }
 
   .privacy-grid,
-  .pricing {
+  .pricing,
+  .pricing.pricing-3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
